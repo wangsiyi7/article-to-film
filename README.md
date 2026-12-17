@@ -76,11 +76,13 @@ codex plugin marketplace add wangsiyi7/article-to-film
 
 ## 公开片例
 
-| 作品 | 时长 | 改编时可以对照的问题 |
-| --- | --- | --- |
-| [《曌·慧》](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) · 字帧 01 | 07:29 | 哪些原句可以交给动作和停顿来表达？[制作复盘与伴读对照](https://github.com/wangsiyi7/article-to-film-review) |
-| 《陈情》 · 字帧 00 | 17:30 | 长篇叙述如何分段，怎样让前后两段情绪接得上？ |
-| 《那天我第一次怀旧》 · 字帧 02 | 05:32 | 作文中的回忆从哪里进入，怎样回到当下？ |
-| 《回问》 · 如果把结果拿走 | 13:07 | 一个灵感如何通过两段独立对话展开？ |
+点击片名在 B 站观看。四部作品均来自 [希の逸的公开投稿](https://space.bilibili.com/1682894207/)。时长按微信视频号「逸只希逸」的作品列表标注，B 站卡片各多显示一秒。
 
-可点击的片名指向已核实的公开版本。其余作品可在微信视频号按片名和时长辨认。片例用于讨论制作方法，原文与影片的转载及改编须另行确认授权。
+| 作品 | 时长 | 观看时可以留意 |
+| --- | --- | --- |
+| [《曌·慧》电影版](https://www.bilibili.com/video/BV1R1UMzWE7p/) · 字帧 01 | 07:29 | 对照[制作复盘](https://github.com/wangsiyi7/article-to-film-review)，哪些原句交给了动作和停顿？ |
+| [《陈情：我的世界观》电影版](https://www.bilibili.com/video/BV1KnUMzrEDv/) · 字帧 00 | 17:30 | 长篇叙述怎样分段，让前后两段情绪接得上？ |
+| [《那天我第一次怀旧》](https://www.bilibili.com/video/BV1vfm9zEECz/) · 字帧 02 | 05:32 | 作文中的回忆从哪里进入，又怎样回到当下？ |
+| [《回问》](https://www.bilibili.com/video/BV1dLm9zmEzT/) · 如果把结果拿走 | 13:07 | 一个灵感如何通过两段独立对话展开？ |
+
+《曌·慧》电影版也可[直接下载 MP4](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4)。片例只用于讨论制作方法，原文与影片的转载及改编须另行确认授权。
