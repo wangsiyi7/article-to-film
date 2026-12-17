@@ -71,13 +71,11 @@ codex plugin list
 
 ## 公开片例
 
-以下是两部作品的四个版本。点击片名下载 MP4，右侧可看制作资料。片例用于比较叙事方式与交付规格，不代表使用本版脚本可以自动复刻作品。
+| 作品 | 时长 | 改编时可以对照的问题 |
+| --- | --- | --- |
+| [《曌·慧》](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) · 字帧 01 | 07:29 | 哪些原句可以交给动作和停顿来表达？[制作复盘与伴读对照](https://github.com/wangsiyi7/article-to-film-review) |
+| 《陈情》 · 字帧 00 | 17:30 | 长篇叙述如何分段，怎样让前后两段情绪接得上？ |
+| 《那天我第一次怀旧》 · 字帧 02 | 05:32 | 作文中的回忆从哪里进入，怎样回到当下？ |
+| 《回问》 · 如果把结果拿走 | 13:07 | 一个灵感如何通过两段独立对话展开？ |
 
-| 版本 | 建议对照 |
-| --- | --- |
-| [《曌·慧》电影版 · 7 分 29 秒](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) | [制作复盘](https://github.com/wangsiyi7/article-to-film-review) · 看哪些句子变成了动作 |
-| [《曌·慧》原作伴读 · 9 分 28 秒](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/reading-lite.mp4) | [字幕](https://github.com/wangsiyi7/article-to-film-review/blob/main/video/reading-lite.srt) · 对照逐句朗读的停顿 |
-| [《下一站，兔子洞》普通话版 · 72 秒](https://github.com/wangsiyi7/siliconyahaha-film/releases/download/v1.0.1/SiliconYahaha-Mandarin.mp4) | [在线放映](https://wangsiyi7.github.io/siliconyahaha-film/#watch) · 看网页内容如何变成场景 |
-| [《下一站，兔子洞》竖屏版 · 30 秒](https://github.com/wangsiyi7/siliconyahaha-film/releases/download/v1.0.1/SiliconYahaha-Short.mp4) | [竖屏放映](https://wangsiyi7.github.io/siliconyahaha-film/#short) · 对照构图与删节 |
-
-片例仅链接至原发布页或其附件。原文、影片、音乐、角色与第三方素材的权利按各作品说明处理。公开可看不等于可转载、训练或改编。
+可点击的片名指向已核实的公开版本。其余作品可在微信视频号按片名和时长辨认。片例用于讨论制作方法，原文与影片的转载及改编须另行确认授权。
