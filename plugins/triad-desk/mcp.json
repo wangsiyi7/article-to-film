@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "triad-desk": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-B",
+        "${PLUGIN_ROOT}/scripts/triad_mcp.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "TRIAD_CLIENT_HINT": "auto",
+        "TEMP": "${PLUGIN_ROOT}",
+        "TMP": "${PLUGIN_ROOT}"
+      }
+    }
+  }
+}

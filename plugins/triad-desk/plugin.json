@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "triad-desk",
+  "version": "1.0.0",
+  "description": "让 Codex、Antigravity 和 Gemini App 按项目协作，追溯原话和回复，在同一任务板交接、复核与修订。",
+  "keywords": [
+    "collaboration",
+    "review",
+    "video"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "三端协作台",
+        "shortDescription": "让三端共用资料、任务和修改记录",
+        "longDescription": "从独立项目开始，分开查看原话和模型提案。将校读任务交给 Gemini、Antigravity，再由 Codex 综合、审核和导出。包含视频编排和通用资料审阅模板。",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#0F695C",
+        "defaultPrompt": [
+          "用三端协作台整理这个项目，先查原件再分工。",
+          "打开三端协作台，比较各方意见并整理成可修改的交付稿。"
+        ]
+      }
+    }
+  }
+}

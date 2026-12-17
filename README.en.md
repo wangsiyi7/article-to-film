@@ -19,6 +19,8 @@ python -B film.py flow ../rain-demo
 
 Review flow.txt locally. Submit approved prompts manually in Google Flow or use your own footage. Put the chosen clips in the project as clips/S001.mp4 and clips/S002.mp4. For a packed Blender scene, the [video notebook](notebooks/Blender-Video-Share.ipynb) mounts your Drive and renders silent MP4. Review permissions and cost first, then verify the checksum and session shutdown. The optional [MCP bridge](plugins/colab-render-bridge/README.md) renders preset PNG previews only.
 
+The optional [Triad Desk](plugins/triad-desk/README.md) tracks local handoffs between Codex, Antigravity and Gemini on Windows with a D: drive. Keep its workspace separate and copy accepted decisions into shots.json.
+
 With FFmpeg (libx264, AAC) and ffprobe on PATH, run these commands. The first creates its own temporary test clips.
 
 ```sh

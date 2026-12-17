@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "triad-desk": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${CLAUDE_PLUGIN_ROOT}/scripts/triad_mcp.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "TRIAD_CLIENT_HINT": "auto",
+        "TEMP": "${CLAUDE_PLUGIN_ROOT}",
+        "TMP": "${CLAUDE_PLUGIN_ROOT}"
+      }
+    }
+  }
+}

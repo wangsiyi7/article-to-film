@@ -56,16 +56,21 @@ check 输出每镜实长、尺寸、音轨和 SHA-256。cut 使用素材实际�
 
 已有项目不要再次 init。若提示文件有变化或 review.mp4 已存在，请先归档旧版本。缺镜时按报错的镜号补齐。项目内的 .gitignore 仅防止误提交，私稿与凭据应留在受控目录。
 
+## 多人或多 Agent 协作
+
+[三端协作台](plugins/triad-desk/README.md) 供使用 Windows D 盘的团队选装。它能在本地保存原件、分工、退回原因和每次提交。一个可用的分工是让 Codex 先核对原文，让 Gemini 独立梳理叙事，让 Antigravity 复核来源和制作条件，最后由导演把采纳的意见写回 shots.json。请先在协作台新建独立项目，再按需导入获准的文本。两套目录不会自动同步。
+
+不使用协作台也能工作。每次结束时记录已通过的镜号、正在处理的帧段、未完成的决定和下一步命令。详见[长片交接](skills/article-to-film/references/long-form.md)。
+
 ## 可选安装 Codex 插件
 
 可直接从克隆目录读技能。支持插件市场的 Codex CLI 也可以按需安装，第二个插件需要 uv 和 Blender，渲染桥依赖 POSIX 的 fcntl，Windows 请在 WSL 中运行。
 
 ```sh
 codex plugin marketplace add wangsiyi7/article-to-film
-codex plugin add article-to-film@article-film-tools
-codex plugin add colab-render-bridge@article-film-tools
-codex plugin list
 ```
+
+市场名为 `article-film-tools`。在支持插件的客户端打开插件页面，按需选择 `article-to-film`、`colab-render-bridge` 或 `triad-desk`。部分 CLI 仅支持注册市场，请运行 `codex plugin --help` 查看当前命令。没有安装界面时，直接让 Agent 读取克隆目录的 AGENTS.md 和对应 SKILL.md，使用上面的 Python 命令即可。
 
 主插件内含 [article-to-film](skills/article-to-film/SKILL.md) 和 [flow-handoff](skills/flow-handoff/SKILL.md)。渲染桥来自 [上游 0.1.3](https://github.com/wangsiyi7/colab-render-bridge/tree/250b03a58c6cad69ad0520d77bb979223f5eb03e)，已有同名插件时沿用即可。[其他 MCP 客户端与环境设置](plugins/colab-render-bridge/docs/SETUP.md)。
 
