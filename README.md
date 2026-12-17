@@ -1,0 +1,83 @@
+# 文章成片 · Article to Film
+
+从一篇文章开始，先找出读者在哪一句改变了理解，再决定镜头在何时切走。这个工具包把原文精读、分镜、Flow 提示交接、Blender 渲染、素材校验和本地粗剪放在同一个项目里。
+
+[下载工具包](https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip) · [给 Agent 的任务书](AGENTS.md) · [看四条片例](#公开片例) · [English quick start](README.en.md)
+
+## 复制给你的 Agent
+
+```text
+请使用 https://github.com/wangsiyi7/article-to-film ，先读 AGENTS.md 和导演技能，在本机运行 python -B smoke.py。为我提供的文章另建项目，保留原文，标出不能删的转折。先交文学映射、两种导演方案和一组试镜提示，说明选择理由、声音切点、素材缺口和预计费用。未提供稿件时用 examples/rain.txt 演示。只做本地准备，未经允许不外发原文、不启动云端、不付费、不发布。最后给我项目位置和下一次接手的命令。
+```
+
+只有聊天能力的助手也能按[文学映射卡](skills/article-to-film/assets/literary-map.md)和[镜头卡](skills/article-to-film/assets/shot-card.md)写分镜。命令行工具负责记录、交接和剪辑。生成镜头需要使用自己的素材、Flow 或 Blender 等制作工具。
+
+## 先跑通一个小项目
+
+推荐 Python 3.11+。从 ZIP 解压后在仓库根目录打开终端，或执行前两行。macOS 和 Linux 可把 `python` 换成 `python3`。
+
+```sh
+git clone https://github.com/wangsiyi7/article-to-film.git
+cd article-to-film
+python -B smoke.py
+python -B film.py init examples/rain.txt ../rain-demo
+```
+
+看到 PASS 后，打开新目录里的 `project.md` 和 `shots.json`。初始分段按空行拆开，留空的 prompt 等你决定镜头。示例里最关键的一句是「第二把还在滴水」。先让观众看到两把伞，等他们以为只是多了一把，再切到水滴，让观众自己意识到有人刚来。
+
+把 [examples/shots.json](examples/shots.json) 的内容复制到刚创建的示例项目的 shots.json，保存为 UTF-8。处理自己的文章时保留 text，按文意合并或拆分镜头，填好 prompt 和目标秒数。每个 id 唯一，按数组顺序剪辑。
+
+```sh
+python -B film.py flow ../rain-demo
+```
+
+打开 `../rain-demo/flow.txt`。只复制分隔线下的提示。先看下表选择素材来源，也可直接使用本地 MP4。将两段选好的视频分别放进项目的 `clips/S001.mp4` 和 `clips/S002.mp4`。
+
+| 你已有的条件 | 从这里开始 | 会得到什么 |
+| --- | --- | --- |
+| Google Flow 账号 | [逐镜交接技能](skills/flow-handoff/SKILL.md) | 本地整理提示，人工提交与下载，未接入自动生成 API |
+| 一个打包好的 Blender 工程 | [在 Colab 打开视频笔记本](https://colab.research.google.com/github/wangsiyi7/article-to-film/blob/main/notebooks/Blender-Video-Share.ipynb) | 默认 CPU 试渲 24 帧，输出无声 MP4 和校验值 |
+| 想先验证 Blender 环境 | [Colab Render Bridge](plugins/colab-render-bridge/README.md) · [CPU 小样](https://colab.research.google.com/github/wangsiyi7/article-to-film/blob/main/plugins/colab-render-bridge/notebooks/colab-cpu-preview.ipynb) | 预设场景 PNG 与 SHA-256，插件默认本地运行 |
+| 想练习并发与预算 | [渲染池 MCP 离线演练](extras/colab-astra-pool/README.md) | 模拟帧段分配、余额与释放，输出不能用于成片 |
+
+**使用 Colab 前**先确认云端权限与费用，只使用可信工程。将外部资源打包进 .blend，放到自己云端硬盘的 `BlenderRender/input.blend`。读完[笔记本源码](notebooks/Blender-Video-Share.ipynb)后再授权挂载。检查 Blender 版本、帧段和帧率。取回 `BlenderRender/outputs/<任务目录>/render.mp4` 并核对 SHA256.txt。笔记本会请求释放，在管理会话中确认退出。挂载盘权限不局限于单个工程。
+
+## 校验素材，输出审片版
+
+安装带 libx264 和 AAC 的 FFmpeg，确保 ffmpeg、ffprobe 都在 PATH 中。没有真实素材也可以先运行第一行，它会生成临时测试图并验证拼接，完成后自动清理。
+
+```sh
+python -B smoke.py --media
+python -B film.py check ../rain-demo
+python -B film.py cut ../rain-demo
+```
+
+check 输出每镜实长、尺寸、音轨和 SHA-256。cut 使用素材实际时长，按比例加黑边，保留首条音轨，缺音补静音，生成 1280×720、24 fps 的 `review.mp4`。目标秒数只用于策划。旁白、混音、字幕、调色和正式母版需另行完成。[成片验收规则](skills/article-to-film/references/protocols/07-red-team.md)包含独立审片与证据检查。
+
+已有项目不要再次 init。若提示文件有变化或 review.mp4 已存在，请先归档旧版本。缺镜时按报错的镜号补齐。项目内的 .gitignore 仅防止误提交，私稿与凭据应留在受控目录。
+
+## 可选安装 Codex 插件
+
+可直接从克隆目录读技能。支持插件市场的 Codex CLI 也可以按需安装，第二个插件需要 uv 和 Blender，渲染桥依赖 POSIX 的 fcntl，Windows 请在 WSL 中运行。
+
+```sh
+codex plugin marketplace add wangsiyi7/article-to-film
+codex plugin add article-to-film@article-film-tools
+codex plugin add colab-render-bridge@article-film-tools
+codex plugin list
+```
+
+主插件内含 [article-to-film](skills/article-to-film/SKILL.md) 和 [flow-handoff](skills/flow-handoff/SKILL.md)。渲染桥来自 [上游 0.1.3](https://github.com/wangsiyi7/colab-render-bridge/tree/250b03a58c6cad69ad0520d77bb979223f5eb03e)，已有同名插件时沿用即可。[其他 MCP 客户端与环境设置](plugins/colab-render-bridge/docs/SETUP.md)。
+
+## 公开片例
+
+以下是两部作品的四个版本。点击片名下载 MP4，右侧可看制作资料。片例用于比较叙事方式与交付规格，不代表使用本版脚本可以自动复刻作品。
+
+| 版本 | 建议对照 |
+| --- | --- |
+| [《曌·慧》电影版 · 7 分 29 秒](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) | [制作复盘](https://github.com/wangsiyi7/article-to-film-review) · 看哪些句子变成了动作 |
+| [《曌·慧》原作伴读 · 9 分 28 秒](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/reading-lite.mp4) | [字幕](https://github.com/wangsiyi7/article-to-film-review/blob/main/video/reading-lite.srt) · 对照逐句朗读的停顿 |
+| [《下一站，兔子洞》普通话版 · 72 秒](https://github.com/wangsiyi7/siliconyahaha-film/releases/download/v1.0.1/SiliconYahaha-Mandarin.mp4) | [在线放映](https://wangsiyi7.github.io/siliconyahaha-film/#watch) · 看网页内容如何变成场景 |
+| [《下一站，兔子洞》竖屏版 · 30 秒](https://github.com/wangsiyi7/siliconyahaha-film/releases/download/v1.0.1/SiliconYahaha-Short.mp4) | [竖屏放映](https://wangsiyi7.github.io/siliconyahaha-film/#short) · 对照构图与删节 |
+
+片例仅链接至原发布页或其附件。原文、影片、音乐、角色与第三方素材的权利按各作品说明处理。公开可看不等于可转载、训练或改编。

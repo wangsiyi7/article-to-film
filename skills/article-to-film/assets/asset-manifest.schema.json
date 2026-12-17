@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset record v3.0",
+  "type": "object",
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_type": {
+      "enum": [
+        "performance",
+        "model",
+        "material",
+        "simulation",
+        "audio",
+        "environment",
+        "reference",
+        "generated_video",
+        "footage",
+        "other"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_platform": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "source_model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "source_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "character_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "reference_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "prompt_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "seed": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ]
+    },
+    "source_file": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[/]$)[^\\u0000-\\u001f]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9A-F]{64}$"
+    },
+    "resolution": {
+      "anyOf": [
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "native_fps": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "consistency_review": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "not_applicable"
+      ]
+    },
+    "anatomy_review": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "not_applicable"
+      ]
+    },
+    "lighting_review": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "not_applicable"
+      ]
+    },
+    "review_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)(?!.*:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[/]$)[^\\u0000-\\u001f]+$"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "rights_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "restricted",
+        "rejected"
+      ]
+    },
+    "rights_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selected_shots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "selected",
+        "alternate",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  },
+  "required": [
+    "asset_id",
+    "asset_type",
+    "version",
+    "source_platform",
+    "source_model",
+    "source_version",
+    "character_id",
+    "reference_ids",
+    "prompt_version",
+    "seed",
+    "source_file",
+    "sha256",
+    "resolution",
+    "native_fps",
+    "duration",
+    "consistency_review",
+    "anatomy_review",
+    "lighting_review",
+    "review_evidence",
+    "rights_status",
+    "rights_scope",
+    "selected_shots",
+    "status",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "selected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rights_status": {
+            "const": "approved"
+          },
+          "consistency_review": {
+            "enum": [
+              "approved",
+              "not_applicable"
+            ]
+          },
+          "anatomy_review": {
+            "enum": [
+              "approved",
+              "not_applicable"
+            ]
+          },
+          "lighting_review": {
+            "enum": [
+              "approved",
+              "not_applicable"
+            ]
+          },
+          "review_evidence": {
+            "minItems": 1
+          },
+          "selected_shots": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "asset_type": {
+            "const": "performance"
+          },
+          "status": {
+            "const": "selected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "character_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consistency_review": {
+            "const": "approved"
+          },
+          "anatomy_review": {
+            "const": "approved"
+          },
+          "lighting_review": {
+            "const": "approved"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "asset_type": {
+            "enum": [
+              "generated_video",
+              "footage"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "native_fps": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "resolution": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}

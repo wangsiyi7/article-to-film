@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "article-to-film",
+  "version": "1.0.0",
+  "description": "Plan a film from prose, export Flow shot prompts and assemble a local review cut.",
+  "repository": "https://github.com/wangsiyi7/article-to-film",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "文章成片 · Article to Film",
+        "shortDescription": "从原文精读、分镜和 Flow 交接到本地粗剪。"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "article-film-tools",
+  "interface": {
+    "displayName": "Article to Film"
+  },
+  "plugins": [
+    {
+      "name": "article-to-film",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "colab-render-bridge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/colab-render-bridge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
