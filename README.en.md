@@ -2,6 +2,8 @@
 
 [中文](README.md) · [Agent instructions](AGENTS.md) · [Four film projects](README.md#公开片例)
 
+[Local review canvas and Codex handoff](studio/README.md)
+
 A local workflow for adapting prose into shots and assembling a review cut. Python 3.11+ recommended. The editorial templates are in Chinese. No account or API key is needed for the local workflow.
 
 ```sh

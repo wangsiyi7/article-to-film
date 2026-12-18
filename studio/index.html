@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>见意 · 电影工作站</title><link rel="stylesheet" href="style.css"><script src="board.js" defer></script></head>
+<body>
+<header><div class="logo"><span>◩</span> 见意</div><span id="project"></span><span id="saved" role="status">正在读取</span><button id="cost"></button><button class="cta" id="send">交接给 Codex ↗</button></header>
+<main>
+<nav><button data-tab="review" class="active">审片</button><button data-tab="assets">素材</button><button data-tab="gen">生成</button><button data-tab="log">记录</button><button id="expand">画布</button></nav>
+<div id="stage">
+<div id="screen"><video id="film" controls preload="metadata" playsinline></video><button id="follow">定位当前句</button></div>
+<div id="tools"><b>镜头画布</b><button id="prev" title="上一句">‹</button><span id="where"></span><button id="next" title="下一句">›</button><input type="search" id="find" placeholder="搜索句号、原文、意见" aria-label="搜索"><select id="filter" aria-label="筛选"><option>全部</option><option>旁白</option><option>镜段</option><option>已批注</option><option>未批注</option><option>需返工</option><option>待核对</option></select><button id="less">−</button><button id="zoom">100%</button><button id="more">＋</button><button id="reset">居中</button><button id="fork">素材分支</button></div>
+<div id="canvas"><div id="space"><svg id="edges" width="40000" height="8000"></svg><div id="cards"></div><div id="branch"></div></div><span id="hint">拖动画布平移 · 滚轮缩放 · 拖卡片重排位置 · 双击播放</span></div>
+</div>
+<aside>
+<div id="review">
+<div class="bar"><span id="cue"></span><button id="play">▶ 回看</button></div>
+<h2 id="line"></h2><small id="timing"></small>
+<div id="interpret"></div><details><summary>原意与核对记录</summary><p id="feedback"></p></details>
+<div class="bar"><b>作者意见</b><button id="stamp">＋ 记时点</button><button id="bullet">分条</button></div>
+<select id="decision" aria-label="处理"><option>未定</option><option>保留</option><option>微调</option><option>重拍</option><option>改文</option><option>讨论</option></select>
+<textarea id="note" placeholder="写下本句的修改意见…" rows="4"></textarea>
+<div class="bar"><button id="copy">复制意见</button><button id="paste">导入合并</button><button id="archive">保存修订</button></div>
+<h3>当前取材</h3><div id="linked"></div>
+</div>
+<div id="assets" hidden><h2>本地素材</h2><small>点缩略图预览 · 关联调整写入工程，不改母片</small>
+<label id="drop">＋ 导入或拖放素材<input type="file" multiple hidden id="files" accept="video/*,audio/*,image/*"></label>
+<input id="assetSearch" type="search" placeholder="素材名 / 类型 / 来源"><div id="gallery"></div></div>
+<div id="gen" hidden><h2>镜头生成</h2><small id="scope"></small><p>编辑后加入本地任务。交接前确认授权和上限，页面不会直接扣费。</p>
+<select id="provider"><option>Flow</option><option>Codex</option><option>实拍</option><option>其他</option></select>
+<textarea id="prompt" rows="8" placeholder="主体、动作、表情、禁用手势和切点"></textarea>
+<div class="bar">预算上限 <input type="number" min="0" id="budget" value="0"> 积分</div>
+<button class="cta" id="queue">加入生成队列</button> <button id="cprompt">复制提示词</button><div id="jobs"></div></div>
+<div id="log" hidden><h2>用量与协作</h2><div id="meter"></div><small>估算和实扣分列，不相加。未登记的费用未知。</small>
+<select id="kind"><option>作者</option><option>Codex 回复</option><option>Flow 估算</option><option>Flow 实扣</option><option>其他工具</option></select>
+<input id="units" type="number" min="0" placeholder="积分（可选）"><textarea id="memo" rows="3" placeholder="补充本轮对话、决定或账单说明"></textarea><button id="record">记录到工程</button>
+<h3>协作时间线</h3><div id="history"></div></div>
+</aside></main>
+<dialog id="modal"><form method="dialog"><button>关闭 ×</button></form><h2 id="modalTitle"></h2><div id="body"></div></dialog>
+</body></html>

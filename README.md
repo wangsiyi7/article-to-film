@@ -4,6 +4,17 @@
 
 [下载工具包](https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip) · [给 Agent 的任务书](AGENTS.md) · [看四条片例](#公开片例) · [English quick start](README.en.md)
 
+## 见意 · 本地审片工作站
+
+[打开工作站说明](studio/README.md) · [动作语义与典故复核](skills/article-to-film/references/protocols/09-action-semantics.md)
+
+用本地视频生成可平移缩放的镜头画布，按句复看、关联候选、记录生成预算并与 Codex 交接。审片记录和素材保存在项目目录。使用 Python 3.11+、FFmpeg 与 ffprobe。
+
+```sh
+python -B studio/prepare.py "/path/to/film.mp4"
+python -B studio/studio.py "/path/to/film.studio.json"
+```
+
 ## 复制给你的 Agent
 
 ```text
