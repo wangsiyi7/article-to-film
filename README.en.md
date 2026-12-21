@@ -1,29 +1,63 @@
+[![Article to Film · The Day I First Felt Nostalgic](cases/first-nostalgia/images/cover.jpg)](cases/first-nostalgia/README.md)
+
 # Article to Film
 
-[中文](README.md) · [Agent instructions](AGENTS.md) · [Four film projects](README.md#公开片例)
+[中文首页](README.md)　·　[Agent instructions](AGENTS.md)　·　[Film catalogue](README.md#公开片例)　·　[Download ZIP](https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip)
 
-[Local review canvas and Codex handoff](studio/README.md)
+Find the sentence that changes how a reader understands a story. Decide when a viewer should make that discovery. This toolkit connects close reading, shot planning, production handoffs, a local rough cut and a review canvas. The editorial material is primarily in Chinese.
 
-A local workflow for adapting prose into shots and assembling a review cut. Python 3.11+ recommended. The editorial templates are in Chinese. No account or API key is needed for the local workflow.
+## A film in 38 shots
+
+Watch [The Day I First Felt Nostalgic](https://www.bilibili.com/video/BV1vfm9zEECz/) at **00:54 and 03:29**. The same eight seconds of swallows play twice. Listen for the third note. The second time, a drip takes its place. The viewer hears the hospital before the picture leaves the childhood living room.
+
+| Wait for a drip | Make room | Echo the movement |
+| --- | --- | --- |
+| ![A suspended drop](cases/first-nostalgia/images/S02.webp) | ![A child and grandfather watching TV](cases/first-nostalgia/images/S08.webp) | ![The teenager moves aside](cases/first-nostalgia/images/S32.webp) |
+
+Download the repository and open `cases/first-nostalgia/index.html` locally. Use the arrow keys to step through shots. The final chart compares 50 ms RMS levels, without shipping recordings. [Story decisions](cases/first-nostalgia/guides/process.md) · [Camera and acting](cases/first-nostalgia/guides/style.md) · [Sound](cases/first-nostalgia/guides/sound.md) · [Production retrospective](cases/first-nostalgia/guides/retrospective.md)
+
+## Try it locally
+
+Use Python 3.11+ from the repository root. No API key or GPU is needed. If you already extracted the ZIP, skip the first two commands.
 
 ```sh
 git clone https://github.com/wangsiyi7/article-to-film.git
 cd article-to-film
 python -B smoke.py
+python -B cases/first-nostalgia/case.py check
+python -B cases/first-nostalgia/case.py shot S08 S32
+python -B cases/first-nostalgia/case.py export ../nostalgia-study
+```
+
+The check validates the public study data. It does not certify a film. The export creates a **new** directory containing 38 study cards and a shot index for the review canvas. The source essay, clips, voice profile and private logs are excluded.
+
+- [Timeline](cases/first-nostalgia/data/timeline.json) uses zero-based frame ranges with an exclusive end. The study export maps S08 to S008 for the CLI.
+- [Sound](cases/first-nostalgia/data/sound.json) uses seconds. A cue can cross a cut.
+- [Production metrics](cases/first-nostalgia/data/metrics.json) use relative milliseconds for the render history. The 7,104 logged frames plus 864 other frames account for the full 7,968-frame edit.
+
+## Give this to an agent
+
+```text
+Read AGENTS.md and the directing skill. Work locally, using examples/rain.txt if
+I supply no manuscript. Trace one change of meaning back to the text. Compare
+two ways to stage it, then use one pair of shots in cases/first-nostalgia as a
+reference for technique. Write three new shot cards and a listening test.
+Stop at planning. Do not upload, spend credits, generate voices or publish.
+```
+
+## Start a different film
+
+```sh
 python -B film.py init examples/rain.txt ../rain-demo
 ```
 
-Read project.md and replace the demo project's shots.json with [the worked example](examples/shots.json). For your own UTF-8 article, use a fresh directory, edit the paragraph drafts into shots, and supply a prompt for each. Keep unique IDs like S001. The array determines playback order.
+Edit `project.md`. Replace the demo's draft `shots.json` with [the worked example](examples/shots.json). For your own article, initialize a fresh directory from UTF-8 text. Use unique shot IDs like S001. Array order determines playback.
 
 ```sh
 python -B film.py flow ../rain-demo
 ```
 
-Review flow.txt locally. Submit approved prompts manually in Google Flow or use your own footage. Put the chosen clips in the project as clips/S001.mp4 and clips/S002.mp4. For a packed Blender scene, the [video notebook](notebooks/Blender-Video-Share.ipynb) mounts your Drive and renders silent MP4. Review permissions and cost first, then verify the checksum and session shutdown. The optional [MCP bridge](plugins/colab-render-bridge/README.md) renders preset PNG previews only.
-
-The optional [Triad Desk](plugins/triad-desk/README.md) tracks local handoffs between Codex, Antigravity and Gemini on Windows with a D: drive. Keep its workspace separate and copy accepted decisions into shots.json.
-
-With FFmpeg (libx264, AAC) and ffprobe on PATH, run these commands. The first creates its own temporary test clips.
+Review `flow.txt` locally. Submit approved prompts manually or supply your own footage. Place clips at `clips/S001.mp4` and `clips/S002.mp4` inside the project. Use FFmpeg with libx264 and AAC and make ffprobe available on PATH.
 
 ```sh
 python -B smoke.py --media
@@ -31,4 +65,14 @@ python -B film.py check ../rain-demo
 python -B film.py cut ../rain-demo
 ```
 
-Look for review.mp4 in the project directory. Cuts use actual durations, scale to 720p at 24 fps and fill missing audio with silence. Archive previous outputs before rerunning. Review story, sound and rights separately before publication.
+The 720p review cut uses actual clip durations. Check the sound, subtitles, source permissions and final master separately. Archive previous outputs before rerunning.
+
+## Choose only the tools you need
+
+- [Review canvas](studio/README.md) indexes local footage and keeps shot notes and candidate takes together.
+- [Flow handoff](skills/flow-handoff/SKILL.md) prepares prompts locally. [Triad Desk](plugins/triad-desk/README.md) manages handoffs on Windows with a D drive.
+- [Blender notebook](notebooks/Blender-Video-Share.ipynb) mounts Drive and renders silent MP4. Inspect access, rates and budget first. Verify the checksum and the runtime shutdown.
+- [Render bridge](plugins/colab-render-bridge/README.md) renders preset PNG previews. [Pool simulation](extras/colab-astra-pool/README.md) is an offline scheduling exercise.
+- [Directing protocol](skills/article-to-film/references/protocols/README.md) describes the evidence required for each stage. [Detailed commands](docs/workflow.md) cover optional installation and troubleshooting.
+
+The examples illustrate production decisions. Obtain permission for other uses of the films, writing, stills and voices.

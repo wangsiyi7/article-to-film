@@ -36,3 +36,7 @@ description: 将作者提供的文章、征文、散文或小说编排成可验�
 涉及整片、云端并发、后台协作、复盘或换会话时，按需读[长片制作与交接](references/long-form.md)。先核对真实并发和镜头归属，再让可用工作槽领取互不重叠的帧段。逐帧日志可用 `scripts/frame_report.py` 离线统计。交接时给一份单独可用的短入口、详细任务书和最新状态，不要求导入整个旧对话。后台限定与投稿责任须原样传递。
 
 涉及文学改编或共审先执行[见意逐句校读](references/protocols/08-author-review.md)。人物素材入库、剪辑和复验须执行[动作语义与典故复核](references/protocols/09-action-semantics.md)，记录可见手势、表情、语境与禁用帧段，异常须返工。
+
+## 成片对照与复盘
+
+需要把“转折”落成可观察的镜头时，按需看[《那天我第一次怀旧》](../../cases/first-nostalgia/README.md)。从仓库根执行 `python -B cases/first-nostalgia/case.py shot S11 S14` 比较同一件道具在两种光里的变化。只安装了技能时可查[在线案例](https://github.com/wangsiyi7/article-to-film/tree/main/cases/first-nostalgia)。先写原文依据，再说观众看见什么、听见什么、会怎样误读。复盘将计划、实剪、实测、下一次试验分开记录，缺少独立复验的历史案例不得补签。
