@@ -1,0 +1,195 @@
+{
+  "title": "回问 · 如果把结果拿走",
+  "edition": "原片版 · 终剪",
+  "seconds": 787.25,
+  "fps": 24,
+  "frames": 18894,
+  "shot_count": 104,
+  "voice_cues": 80,
+  "chapters": [
+    {
+      "id": "01",
+      "name": "舍不得越过的线",
+      "first": "S001",
+      "start_frame": 0,
+      "frames": 3499,
+      "voice_starts": 14,
+      "last": "S025",
+      "end_frame": 3499
+    },
+    {
+      "id": "02",
+      "name": "同一首歌，两条路",
+      "first": "S026",
+      "start_frame": 3499,
+      "frames": 3620,
+      "voice_starts": 14,
+      "last": "S038",
+      "end_frame": 7119
+    },
+    {
+      "id": "03",
+      "name": "另一页怎么改",
+      "first": "S039",
+      "start_frame": 7119,
+      "frames": 2679,
+      "voice_starts": 11,
+      "last": "S054",
+      "end_frame": 9798
+    },
+    {
+      "id": "04",
+      "name": "谁在画格子",
+      "first": "S055",
+      "start_frame": 9798,
+      "frames": 2807,
+      "voice_starts": 11,
+      "last": "S065",
+      "end_frame": 12605
+    },
+    {
+      "id": "05",
+      "name": "把原话留下",
+      "first": "S066",
+      "start_frame": 12605,
+      "frames": 1604,
+      "voice_starts": 10,
+      "last": "S076",
+      "end_frame": 14209
+    },
+    {
+      "id": "06",
+      "name": "十年前的录像",
+      "first": "S077",
+      "start_frame": 14209,
+      "frames": 2799,
+      "voice_starts": 10,
+      "last": "S093",
+      "end_frame": 17008
+    },
+    {
+      "id": "07",
+      "name": "再剪一次",
+      "first": "S094",
+      "start_frame": 17008,
+      "frames": 1886,
+      "voice_starts": 10,
+      "last": "S104",
+      "end_frame": 18894
+    }
+  ],
+  "units": 32,
+  "roles": {
+    "N": 49,
+    "E": 1,
+    "C": 7,
+    "G": 8,
+    "K": 8,
+    "J": 6,
+    "H": 1
+  },
+  "series": {
+    "C": "向 ChatGPT 发问",
+    "G": "向 Gemini 发问",
+    "J": "Gemini 回答重构",
+    "K": "ChatGPT 回答重构",
+    "H": "审片补记",
+    "N": "旁白",
+    "E": "英语原声段"
+  },
+  "relations": {
+    "近题": 2,
+    "同题": 4,
+    "单侧": 3
+  },
+  "stills": 93,
+  "illustrations": [
+    "S003",
+    "S009",
+    "S010",
+    "S011",
+    "S012",
+    "S015",
+    "S016",
+    "S020",
+    "S023",
+    "S093",
+    "S097"
+  ],
+  "subtitles": 267,
+  "edits": [
+    {
+      "start_frame": 371,
+      "end_frame": 534,
+      "frames": 163
+    },
+    {
+      "start_frame": 1143,
+      "end_frame": 2356,
+      "frames": 1213
+    },
+    {
+      "start_frame": 2723,
+      "end_frame": 2900,
+      "frames": 177
+    }
+  ],
+  "revision": {
+    "clip_ids_removed": [
+      "N07",
+      "N08",
+      "N09"
+    ],
+    "changed_mix_seconds": [
+      49.92,
+      98.4
+    ],
+    "old_slots": [
+      {
+        "id": "S008",
+        "start_frame": 1143,
+        "end_frame": 1280
+      },
+      {
+        "id": "S009",
+        "start_frame": 1280,
+        "end_frame": 1404
+      },
+      {
+        "id": "S010",
+        "start_frame": 1404,
+        "end_frame": 1529
+      },
+      {
+        "id": "S011",
+        "start_frame": 1529,
+        "end_frame": 1645
+      },
+      {
+        "id": "S012",
+        "start_frame": 1645,
+        "end_frame": 1716
+      },
+      {
+        "id": "S013",
+        "start_frame": 1716,
+        "end_frame": 1778
+      },
+      {
+        "id": "S014",
+        "start_frame": 1778,
+        "end_frame": 2074
+      },
+      {
+        "id": "S015",
+        "start_frame": 2074,
+        "end_frame": 2224
+      },
+      {
+        "id": "S016",
+        "start_frame": 2224,
+        "end_frame": 2356
+      }
+    ]
+  }
+}
