@@ -102,6 +102,7 @@ function select(i, update=true) {
   $("chapters").value = c.id;
   $("chapter").textContent = s.id + "　/　" + c.name;
   $("title").textContent = s.name;
+  if (s.source === "剪辑示意图") $("title").append(text("span","示意图"));
   $("still").src = "images/" + s.id + ".webp";
   $("still").alt = s.name + (s.still_frame == null ? "" : "，选自第 " + s.still_frame + " 帧（从零计）");
   const source = Object.hasOwn(types,s.source) ? types[s.source] : (s.source || "");
@@ -126,6 +127,7 @@ function select(i, update=true) {
   mark($("strip"),i);
   mark($("parts"),chapters.indexOf(c));
   if (!$("matches").hidden) updateCount();
+  if (timeline.dialogues) document.dispatchEvent(new CustomEvent("shotchange", {detail:s.id}));
   if (update) {
     // File origins can disallow history.replaceState. Navigation still works.
     try { history.replaceState(null,"","#"+s.id); } catch {}
@@ -232,12 +234,15 @@ $("copy").onclick = () => {
   const s = shots[current];
   const source = Object.fromEntries(s.units.map(k => [k,units[k]]));
   const card = {reference:timeline.title,fps, ...s,source_notes:source,voice:lines(s)};
+  if (timeline.dialogues) card.dialogues = timeline.dialogues.filter(q => s.units.includes(q.id));
   copy(JSON.stringify(card,null,2), "JSON 镜头卡");
 };
 
-function soundPlot({title,note,ids,step,series,index,count}) {
+function soundPlot({title,note,ids,step,series,index,count,offsets=[]}) {
   $("compare").hidden = false;
-  $("compare-tag").textContent = "声音实验　 /　" + ids.join(" × ");
+  const labels = offsets.length ? ["试听 A", "试听 B"] : ids;
+  $("compare-tag").textContent = "声音实验　 /　" + labels.join(" × ");
+  if (offsets.length) $("beat").textContent="回到起音";
   $("compare-title").textContent = title;
   $("compare-note").textContent = note;
   const bins = series[0].length;
@@ -266,7 +271,7 @@ function soundPlot({title,note,ids,step,series,index,count}) {
       select(byId(shot));
       $("top").scrollIntoView();
     });
-    b.append(shot+" ↗",text("span",toTime(shots[byId(shot)].start_frame/fps)));
+    b.append(labels[j]+" ↗",text("span",toTime(offsets[j] ?? shots[byId(shot)].start_frame/fps)));
     const svg=svgNode("svg",{viewBox:"0 0 "+(bins*5)+" 80",preserveAspectRatio:"none","aria-hidden":"true"});
     svg.append(svgNode("rect",{x:index*5,y:0,width:count*5,height:80,class:"beat"}));
     for (const [i,value] of series[j].entries()) {
@@ -292,7 +297,7 @@ function soundPlot({title,note,ids,step,series,index,count}) {
   const db=10*Math.log10(powers[1]/powers[0]);
   const change=Math.abs(db)<.005 ? "相同" : (db<0?"低 ":"高 ")+Math.abs(db).toFixed(2)+" dB";
   $("delta").textContent="第 "+(index*step).toFixed(2)+"–"+((index+count)*step).toFixed(2)
-    +" 秒，"+ids[1]+" 与 "+ids[0]+" 相比"+change+"。";
+    +" 秒，"+labels[1]+" 与 "+labels[0]+" 相比"+change+"。";
   display();
 }
 if (comparison) soundPlot(comparison);
