@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="450" viewBox="0 0 1120 450" role="img" aria-labelledby="title desc">
+<title id="title">33 个正式渲染镜头的生产时序</title>
+<desc id="desc">从首帧到末帧约五小时五十五分。前四小时主要使用 T4，后段 L4 加入，并发帧覆盖总跨度的百分之十六点六。空白不等同设备空闲。</desc>
+<rect width="1120" height="450" rx="8" fill="#101f24"/>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif" fill="#f6efde">
+<text x="45" y="54" font-size="28" font-weight="600">33 镜的工作时钟</text>
+<text x="1072" y="54" text-anchor="end" font-size="18" fill="#b4c5c5">以首个采用帧起算　/　05:55:05</text>
+<path d="M116.0 101V254" stroke="#3c4b51"/><text x="116.0" y="90" font-size="16" text-anchor="middle" fill="#b4c5c5">00:00</text>
+<path d="M275.51 101V254" stroke="#3c4b51"/><text x="275.51" y="90" font-size="16" text-anchor="middle" fill="#b4c5c5">01:00</text>
+<path d="M435.02 101V254" stroke="#3c4b51"/><text x="435.02" y="90" font-size="16" text-anchor="middle" fill="#b4c5c5">02:00</text>
+<path d="M594.53 101V254" stroke="#3c4b51"/><text x="594.53" y="90" font-size="16" text-anchor="middle" fill="#b4c5c5">03:00</text>
+<path d="M754.04 101V254" stroke="#3c4b51"/><text x="754.04" y="90" font-size="16" text-anchor="middle" fill="#b4c5c5">04:00</text>
+<path d="M913.55 101V254" stroke="#3c4b51"/><text x="913.55" y="90" font-size="16" text-anchor="middle" fill="#b4c5c5">05:00</text>
+<text x="46" y="144" font-size="22" fill="#eab779">T4</text><rect x="116" y="116" width="944" height="44" rx="2" fill="#24373c"/>
+<rect x="116.0" y="116" width="32.75" height="44" rx="2" fill="#eab779"><title>S01 · 120 帧</title></rect>
+<text x="132.38" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">01</text>
+<rect x="151.46" y="116" width="52.18" height="44" rx="2" fill="#eab779"><title>S03 · 96 帧</title></rect>
+<text x="177.55" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">03</text>
+<rect x="205.6" y="116" width="47.14" height="44" rx="2" fill="#eab779"><title>S04 · 216 帧</title></rect>
+<text x="229.17" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">04</text>
+<rect x="256.34" y="116" width="26.05" height="44" rx="2" fill="#eab779"><title>S05 · 192 帧</title></rect>
+<rect x="285.95" y="116" width="25.54" height="44" rx="2" fill="#eab779"><title>S06 · 192 帧</title></rect>
+<rect x="314.76" y="116" width="39.78" height="44" rx="2" fill="#eab779"><title>S07 · 168 帧</title></rect>
+<text x="334.65" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">07</text>
+<rect x="375.66" y="116" width="28.34" height="44" rx="2" fill="#eab779"><title>S08 · 144 帧</title></rect>
+<text x="389.83" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">08</text>
+<rect x="406.3" y="116" width="28.21" height="44" rx="2" fill="#eab779"><title>S10 · 216 帧</title></rect>
+<text x="420.41" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">10</text>
+<rect x="437.5" y="116" width="31.72" height="44" rx="2" fill="#eab779"><title>S11 · 192 帧</title></rect>
+<text x="453.36" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">11</text>
+<rect x="516.5" y="116" width="27.53" height="44" rx="2" fill="#eab779"><title>S12 · 168 帧</title></rect>
+<rect x="551.9" y="116" width="23.0" height="44" rx="2" fill="#eab779"><title>S13 · 192 帧</title></rect>
+<rect x="577.47" y="116" width="35.28" height="44" rx="2" fill="#eab779"><title>S14 · 216 帧</title></rect>
+<text x="595.11" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">14</text>
+<rect x="620.27" y="116" width="38.16" height="44" rx="2" fill="#eab779"><title>S15 · 240 帧</title></rect>
+<text x="639.35" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">15</text>
+<rect x="662.79" y="116" width="30.45" height="44" rx="2" fill="#eab779"><title>S16 · 240 帧</title></rect>
+<text x="678.01" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">16</text>
+<rect x="697.95" y="116" width="40.27" height="44" rx="2" fill="#eab779"><title>S17 · 216 帧</title></rect>
+<text x="718.09" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">17</text>
+<rect x="742.19" y="116" width="26.81" height="44" rx="2" fill="#eab779"><title>S18 · 240 帧</title></rect>
+<rect x="773.04" y="116" width="44.62" height="44" rx="2" fill="#eab779"><title>S20 · 216 帧</title></rect>
+<text x="795.35" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">20</text>
+<rect x="821.33" y="116" width="43.78" height="44" rx="2" fill="#eab779"><title>S21 · 216 帧</title></rect>
+<text x="843.22" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">21</text>
+<rect x="873.13" y="116" width="24.5" height="44" rx="2" fill="#eab779"><title>S22 · 192 帧</title></rect>
+<rect x="976.86" y="116" width="44.09" height="44" rx="2" fill="#eab779"><title>S24 · 288 帧</title></rect>
+<text x="998.90" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">24</text>
+<rect x="1025.74" y="116" width="34.26" height="44" rx="2" fill="#eab779"><title>S25 · 240 帧</title></rect>
+<text x="1042.87" y="144" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">25</text>
+<text x="46" y="224" font-size="22" fill="#80c6b7">L4</text><rect x="116" y="196" width="944" height="44" rx="2" fill="#24373c"/>
+<rect x="975.1" y="196" width="36.6" height="44" rx="2" fill="#80c6b7"><title>S23 · 336 帧</title></rect>
+<text x="993.40" y="224" font-size="15" font-family="monospace" text-anchor="middle" fill="#101f24">23</text>
+<rect x="1015.51" y="196" width="15.95" height="44" rx="2" fill="#80c6b7"><title>S27 · 168 帧</title></rect>
+<rect x="873.89" y="196" width="12.41" height="44" rx="2" fill="#80c6b7"><title>S28 · 240 帧</title></rect>
+<rect x="891.06" y="196" width="13.28" height="44" rx="2" fill="#80c6b7"><title>S29 · 216 帧</title></rect>
+<rect x="906.28" y="196" width="9.64" height="44" rx="2" fill="#80c6b7"><title>S30 · 168 帧</title></rect>
+<rect x="919.43" y="196" width="16.17" height="44" rx="2" fill="#80c6b7"><title>S31 · 192 帧</title></rect>
+<rect x="752.98" y="196" width="10.6" height="44" rx="2" fill="#80c6b7"><title>S32 · 144 帧</title></rect>
+<rect x="766.35" y="196" width="25.07" height="44" rx="2" fill="#80c6b7"><title>S33 · 216 帧</title></rect>
+<rect x="793.54" y="196" width="12.29" height="44" rx="2" fill="#80c6b7"><title>S34 · 216 帧</title></rect>
+<rect x="808.15" y="196" width="11.54" height="44" rx="2" fill="#80c6b7"><title>S35 · 192 帧</title></rect>
+<rect x="822.15" y="196" width="11.8" height="44" rx="2" fill="#80c6b7"><title>S36 · 240 帧</title></rect>
+<rect x="837.54" y="196" width="26.75" height="44" rx="2" fill="#80c6b7"><title>S38 · 576 帧</title></rect>
+<text x="116" y="278" font-size="16" fill="#bdcbcb">一个色块为一镜的首末帧区间，块内数字为镜号。未回收的尝试不画入。</text>
+<path d="M46 304H1072" stroke="#394e50"/>
+<text x="46.00" y="347" font-size="22" font-weight="600" fill="#eab779">64.8%</text><text x="46.00" y="375" font-size="17">单路有记录</text><rect x="46.00" y="393" width="662.99" height="14" rx="2" fill="#eab779"/>
+<text x="710.99" y="347" font-size="22" font-weight="600" fill="#80c6b7">16.6%</text><text x="710.99" y="375" font-size="17">双路有记录</text><rect x="710.99" y="393" width="167.94" height="14" rx="2" fill="#80c6b7"/>
+<text x="880.93" y="347" font-size="22" font-weight="600" fill="#c7d0d1">18.6%</text><text x="880.93" y="375" font-size="17">无采用帧记录</text><rect x="880.93" y="393" width="189.07" height="14" rx="2" fill="#c7d0d1"/>
+</g></svg>

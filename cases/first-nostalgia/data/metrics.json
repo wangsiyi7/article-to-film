@@ -1,0 +1,1037 @@
+{
+  "schema_version": 1,
+  "timeline": {
+    "fps": 24,
+    "frame_count": 7968,
+    "seconds": 332,
+    "width": 2112,
+    "height": 960,
+    "shot_count": 38,
+    "frame_range": "[start_frame, end_frame)",
+    "first_frame": 0
+  },
+  "sources": {
+    "cycles": {
+      "shot_count": 33,
+      "frame_count": 7104
+    },
+    "previsualization": {
+      "shot_count": 3,
+      "frame_count": 480
+    },
+    "repeat": {
+      "shot_count": 1,
+      "frame_count": 192
+    },
+    "ink": {
+      "shot_count": 1,
+      "frame_count": 192
+    }
+  },
+  "timing": {
+    "origin": "first accepted frame start",
+    "unit": "ms",
+    "coverage_by_concurrent_frames_ms": {
+      "0": 3967709,
+      "1": 13808684,
+      "2": 3528745
+    },
+    "span_ms": 21305138,
+    "frame_time_ms": 20866174,
+    "peak_concurrent_frames": 2,
+    "longest_zero_coverage": {
+      "start_ms": 7971803,
+      "end_ms": 9038981,
+      "duration_ms": 1067178
+    },
+    "gpu_utilization": null
+  },
+  "devices": {
+    "T4": {
+      "shot_count": 21,
+      "frame_count": 4200,
+      "frame_time_ms": 16318356,
+      "median_ms": 3630.0,
+      "p95_ms": 6059
+    },
+    "L4": {
+      "shot_count": 12,
+      "frame_count": 2904,
+      "frame_time_ms": 4547818,
+      "median_ms": 1328.0,
+      "p95_ms": 2529
+    }
+  },
+  "frame_validation": {
+    "duplicate_ids": 0,
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "checked_shots": 33,
+    "checked_frames": 7104,
+    "p95_method": "nearest rank"
+  },
+  "overlap_pairs": [
+    {
+      "shots": [
+        "S18",
+        "S32"
+      ],
+      "duration_ms": 236929
+    },
+    {
+      "shots": [
+        "S18",
+        "S33"
+      ],
+      "duration_ms": 59277
+    },
+    {
+      "shots": [
+        "S20",
+        "S33"
+      ],
+      "duration_ms": 411731
+    },
+    {
+      "shots": [
+        "S20",
+        "S34"
+      ],
+      "duration_ms": 276380
+    },
+    {
+      "shots": [
+        "S20",
+        "S35"
+      ],
+      "duration_ms": 213983
+    },
+    {
+      "shots": [
+        "S21",
+        "S36"
+      ],
+      "duration_ms": 266058
+    },
+    {
+      "shots": [
+        "S21",
+        "S38"
+      ],
+      "duration_ms": 600910
+    },
+    {
+      "shots": [
+        "S22",
+        "S28"
+      ],
+      "duration_ms": 279846
+    },
+    {
+      "shots": [
+        "S22",
+        "S29"
+      ],
+      "duration_ms": 147894
+    },
+    {
+      "shots": [
+        "S23",
+        "S24"
+      ],
+      "duration_ms": 784690
+    },
+    {
+      "shots": [
+        "S24",
+        "S27"
+      ],
+      "duration_ms": 122490
+    },
+    {
+      "shots": [
+        "S25",
+        "S27"
+      ],
+      "duration_ms": 128557
+    }
+  ],
+  "requests": {
+    "proof": {
+      "attempts": 2,
+      "successful": 1,
+      "failed": 1
+    },
+    "production": {
+      "attempts": 23,
+      "successful": 11,
+      "failed": 12
+    },
+    "combined": {
+      "attempts": 25,
+      "successful": 12,
+      "failed": 13
+    }
+  },
+  "scheduling": {
+    "original_batches": [
+      [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      [
+        "S08",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S20",
+        "S21"
+      ],
+      [
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S27"
+      ],
+      [
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33"
+      ],
+      [
+        "S34",
+        "S35",
+        "S36",
+        "S38"
+      ]
+    ],
+    "completed_by_device": {
+      "T4": [
+        "S01",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S20",
+        "S21",
+        "S22",
+        "S24",
+        "S25"
+      ],
+      "L4": [
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S38",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S23",
+        "S27"
+      ]
+    },
+    "recovery": [
+      [
+        "S23",
+        "S27"
+      ],
+      [
+        "S24",
+        "S25"
+      ]
+    ]
+  },
+  "milestones": {
+    "initial_check": {
+      "start_ms": -3368363,
+      "end_ms": -3208484,
+      "duration_ms": 159879
+    },
+    "render_test_and_edit": {
+      "start_ms": -2253363,
+      "end_ms": -891419,
+      "duration_ms": 1361944
+    },
+    "timing_reel": {
+      "start_ms": 453237,
+      "end_ms": 583262,
+      "duration_ms": 130025
+    },
+    "opening_preview": {
+      "start_ms": 3558721,
+      "end_ms": 4588710,
+      "duration_ms": 1029989
+    },
+    "voice_revision": {
+      "start_ms": 14330128,
+      "end_ms": 14339477,
+      "duration_ms": 9349
+    },
+    "caption_sync": {
+      "start_ms": 16360922,
+      "end_ms": 16361083,
+      "duration_ms": 161
+    },
+    "master_assembly": {
+      "start_ms": 21434536,
+      "end_ms": 21462426,
+      "duration_ms": 27890
+    },
+    "master_qc": {
+      "start_ms": 21462429,
+      "end_ms": 21764167,
+      "duration_ms": 301738
+    },
+    "captioned_encode_and_qc": {
+      "start_ms": 21776587,
+      "end_ms": 22843702,
+      "duration_ms": 1067115
+    },
+    "final_check": {
+      "start_ms": 22849133,
+      "end_ms": 22863067,
+      "duration_ms": 13934
+    }
+  },
+  "incident": {
+    "shot": "S23",
+    "planned_frames": 336,
+    "reported_progress_lower_bound_frames": 276,
+    "progress_source": "production retrospective",
+    "first_attempt_accepted_frames": 0,
+    "download_errors": 4,
+    "stop_errors": 6,
+    "first_download_error_end_ms": 19050232,
+    "last_stop_error_end_ms": 19173107,
+    "inventory_check_end_ms": 19297723,
+    "server_absent": true,
+    "endpoint_status": 404,
+    "stop_acknowledged": false,
+    "readback_end_ms": {
+      "S22": 17709071,
+      "S31": 18529023,
+      "S23": 20298079,
+      "S24": 20530183,
+      "S27": 20707253,
+      "S25": 21383435
+    },
+    "recovered_frames": 336
+  },
+  "picture": {
+    "test_shots": 7,
+    "performance_checks": [
+      "S08",
+      "S32"
+    ],
+    "s23_preview_frames_one_based": [
+      1,
+      67,
+      94,
+      118,
+      121,
+      168,
+      265,
+      336
+    ],
+    "test_frames": 21,
+    "trial_generations": 2,
+    "trial_uses": 0,
+    "matching_pairs": 192,
+    "matching_shots": [
+      "S09",
+      "S26"
+    ],
+    "reported_adjacent_equal_pairs": 1
+  },
+  "audio": {
+    "initial_new": 22,
+    "initial_reused": 4,
+    "opening_auditions": 8,
+    "revised_cues": 12,
+    "final_cues": 34,
+    "shots_with_voice_starts": 25,
+    "caption_count": 59,
+    "integrated_lufs": -17.3,
+    "reported_true_peak_db": -2.1,
+    "mix_sample_rate_hz": 48000,
+    "verified_matching_prefix_samples_per_channel": 217440,
+    "encoded_shots_at_revision": 15,
+    "encoded_frames_at_revision": 2808,
+    "original_stems_seconds": 316,
+    "coda_start_seconds": 308,
+    "coda_seconds": 24,
+    "coda_overlap_seconds": 8
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start_frame": 0,
+      "end_frame": 120,
+      "frame_count": 120,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "T4",
+        "sample_limit": 26,
+        "start_ms": 0,
+        "end_ms": 739187,
+        "encoded_ms": 1024699,
+        "frame_time_ms": 739093,
+        "median_ms": 6119.5,
+        "p95_ms": 6393
+      }
+    },
+    {
+      "id": "S02",
+      "start_frame": 120,
+      "end_frame": 288,
+      "frame_count": 168,
+      "source": "previsualization",
+      "voice_cues": 1,
+      "render": null
+    },
+    {
+      "id": "S03",
+      "start_frame": 288,
+      "end_frame": 384,
+      "frame_count": 96,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "T4",
+        "sample_limit": 44,
+        "start_ms": 800301,
+        "end_ms": 1977938,
+        "encoded_ms": 2071156,
+        "frame_time_ms": 1177530,
+        "median_ms": 12260.5,
+        "p95_ms": 12551
+      }
+    },
+    {
+      "id": "S04",
+      "start_frame": 384,
+      "end_frame": 600,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 32,
+        "start_ms": 2022123,
+        "end_ms": 3086139,
+        "encoded_ms": 3274720,
+        "frame_time_ms": 1060244,
+        "median_ms": 4948.0,
+        "p95_ms": 5395
+      }
+    },
+    {
+      "id": "S05",
+      "start_frame": 600,
+      "end_frame": 792,
+      "frame_count": 192,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 32,
+        "start_ms": 3167354,
+        "end_ms": 3755328,
+        "encoded_ms": 3928314,
+        "frame_time_ms": 586340,
+        "median_ms": 2956.0,
+        "p95_ms": 3392
+      }
+    },
+    {
+      "id": "S06",
+      "start_frame": 792,
+      "end_frame": 984,
+      "frame_count": 192,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "T4",
+        "sample_limit": 28,
+        "start_ms": 3835502,
+        "end_ms": 4412003,
+        "encoded_ms": 4576175,
+        "frame_time_ms": 576048,
+        "median_ms": 3221.0,
+        "p95_ms": 3545
+      }
+    },
+    {
+      "id": "S07",
+      "start_frame": 984,
+      "end_frame": 1152,
+      "frame_count": 168,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 34,
+        "start_ms": 4485920,
+        "end_ms": 5383577,
+        "encoded_ms": 5502140,
+        "frame_time_ms": 897276,
+        "median_ms": 5632.0,
+        "p95_ms": 6245
+      }
+    },
+    {
+      "id": "S08",
+      "start_frame": 1152,
+      "end_frame": 1296,
+      "frame_count": 144,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "T4",
+        "sample_limit": 48,
+        "start_ms": 5860377,
+        "end_ms": 6499790,
+        "encoded_ms": 6603186,
+        "frame_time_ms": 631489,
+        "median_ms": 4392.5,
+        "p95_ms": 4588
+      }
+    },
+    {
+      "id": "S09",
+      "start_frame": 1296,
+      "end_frame": 1488,
+      "frame_count": 192,
+      "source": "previsualization",
+      "voice_cues": 0,
+      "render": null
+    },
+    {
+      "id": "S10",
+      "start_frame": 1488,
+      "end_frame": 1704,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "T4",
+        "sample_limit": 36,
+        "start_ms": 6551888,
+        "end_ms": 7188562,
+        "encoded_ms": 7351377,
+        "frame_time_ms": 636091,
+        "median_ms": 2915.5,
+        "p95_ms": 3262
+      }
+    },
+    {
+      "id": "S11",
+      "start_frame": 1704,
+      "end_frame": 1896,
+      "frame_count": 192,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "T4",
+        "sample_limit": 32,
+        "start_ms": 7255979,
+        "end_ms": 7971803,
+        "encoded_ms": 8112127,
+        "frame_time_ms": 715504,
+        "median_ms": 3676.5,
+        "p95_ms": 3912
+      }
+    },
+    {
+      "id": "S12",
+      "start_frame": 1896,
+      "end_frame": 2064,
+      "frame_count": 168,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 36,
+        "start_ms": 9038981,
+        "end_ms": 9660283,
+        "encoded_ms": 9787164,
+        "frame_time_ms": 620884,
+        "median_ms": 3679.0,
+        "p95_ms": 3927
+      }
+    },
+    {
+      "id": "S13",
+      "start_frame": 2064,
+      "end_frame": 2256,
+      "frame_count": 192,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 35,
+        "start_ms": 9837833,
+        "end_ms": 10356867,
+        "encoded_ms": 10434354,
+        "frame_time_ms": 518558,
+        "median_ms": 2697.5,
+        "p95_ms": 3014
+      }
+    },
+    {
+      "id": "S14",
+      "start_frame": 2256,
+      "end_frame": 2472,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "T4",
+        "sample_limit": 36,
+        "start_ms": 10415008,
+        "end_ms": 11211097,
+        "encoded_ms": 11358652,
+        "frame_time_ms": 795705,
+        "median_ms": 3656.0,
+        "p95_ms": 3882
+      }
+    },
+    {
+      "id": "S15",
+      "start_frame": 2472,
+      "end_frame": 2712,
+      "frame_count": 240,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 42,
+        "start_ms": 11380937,
+        "end_ms": 12242193,
+        "encoded_ms": 12373435,
+        "frame_time_ms": 859690,
+        "median_ms": 3798.0,
+        "p95_ms": 4072
+      }
+    },
+    {
+      "id": "S16",
+      "start_frame": 2712,
+      "end_frame": 2952,
+      "frame_count": 240,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 30,
+        "start_ms": 12340576,
+        "end_ms": 13027658,
+        "encoded_ms": 13208847,
+        "frame_time_ms": 686500,
+        "median_ms": 2822.0,
+        "p95_ms": 3336
+      }
+    },
+    {
+      "id": "S17",
+      "start_frame": 2952,
+      "end_frame": 3168,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "T4",
+        "sample_limit": 36,
+        "start_ms": 13134123,
+        "end_ms": 14042818,
+        "encoded_ms": 14225677,
+        "frame_time_ms": 901808,
+        "median_ms": 4118.5,
+        "p95_ms": 4347
+      }
+    },
+    {
+      "id": "S18",
+      "start_frame": 3168,
+      "end_frame": 3408,
+      "frame_count": 240,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "T4",
+        "sample_limit": 44,
+        "start_ms": 14132508,
+        "end_ms": 14737546,
+        "encoded_ms": 14964896,
+        "frame_time_ms": 603919,
+        "median_ms": 2457.5,
+        "p95_ms": 2732
+      }
+    },
+    {
+      "id": "S19",
+      "start_frame": 3408,
+      "end_frame": 3528,
+      "frame_count": 120,
+      "source": "previsualization",
+      "voice_cues": 0,
+      "render": null
+    },
+    {
+      "id": "S20",
+      "start_frame": 3528,
+      "end_frame": 3744,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "T4",
+        "sample_limit": 36,
+        "start_ms": 14828794,
+        "end_ms": 15835713,
+        "encoded_ms": 15943461,
+        "frame_time_ms": 1006016,
+        "median_ms": 4465.5,
+        "p95_ms": 5208
+      }
+    },
+    {
+      "id": "S21",
+      "start_frame": 3744,
+      "end_frame": 3960,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 40,
+        "start_ms": 15918604,
+        "end_ms": 16906757,
+        "encoded_ms": 17028643,
+        "frame_time_ms": 987818,
+        "median_ms": 4420.0,
+        "p95_ms": 5149
+      }
+    },
+    {
+      "id": "S22",
+      "start_frame": 3960,
+      "end_frame": 4152,
+      "frame_count": 192,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "T4",
+        "sample_limit": 36,
+        "start_ms": 17087615,
+        "end_ms": 17640718,
+        "encoded_ms": 17768342,
+        "frame_time_ms": 552848,
+        "median_ms": 2755.0,
+        "p95_ms": 3550
+      }
+    },
+    {
+      "id": "S23",
+      "start_frame": 4152,
+      "end_frame": 4488,
+      "frame_count": 336,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "L4",
+        "sample_limit": 40,
+        "start_ms": 19389036,
+        "end_ms": 20215077,
+        "encoded_ms": 20343459,
+        "frame_time_ms": 825597,
+        "median_ms": 2478.0,
+        "p95_ms": 2530
+      }
+    },
+    {
+      "id": "S24",
+      "start_frame": 4488,
+      "end_frame": 4776,
+      "frame_count": 288,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "T4",
+        "sample_limit": 32,
+        "start_ms": 19428718,
+        "end_ms": 20423919,
+        "encoded_ms": 20652793,
+        "frame_time_ms": 993625,
+        "median_ms": 3292.0,
+        "p95_ms": 3976
+      }
+    },
+    {
+      "id": "S25",
+      "start_frame": 4776,
+      "end_frame": 5016,
+      "frame_count": 240,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "T4",
+        "sample_limit": 38,
+        "start_ms": 20532028,
+        "end_ms": 21305138,
+        "encoded_ms": 21433628,
+        "frame_time_ms": 771370,
+        "median_ms": 3197.5,
+        "p95_ms": 3522
+      }
+    },
+    {
+      "id": "S26",
+      "start_frame": 5016,
+      "end_frame": 5208,
+      "frame_count": 192,
+      "source": "repeat",
+      "voice_cues": 0,
+      "render": null,
+      "repeat_of": "S09"
+    },
+    {
+      "id": "S27",
+      "start_frame": 5208,
+      "end_frame": 5376,
+      "frame_count": 168,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "L4",
+        "sample_limit": 36,
+        "start_ms": 20301032,
+        "end_ms": 20661101,
+        "encoded_ms": 20765023,
+        "frame_time_ms": 359430,
+        "median_ms": 2093.5,
+        "p95_ms": 2269
+      }
+    },
+    {
+      "id": "S28",
+      "start_frame": 5376,
+      "end_frame": 5616,
+      "frame_count": 240,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "L4",
+        "sample_limit": 32,
+        "start_ms": 17104760,
+        "end_ms": 17384935,
+        "encoded_ms": 17568549,
+        "frame_time_ms": 279973,
+        "median_ms": 1128.0,
+        "p95_ms": 1317
+      }
+    },
+    {
+      "id": "S29",
+      "start_frame": 5616,
+      "end_frame": 5832,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "L4",
+        "sample_limit": 40,
+        "start_ms": 17492321,
+        "end_ms": 17791980,
+        "encoded_ms": 17880060,
+        "frame_time_ms": 298798,
+        "median_ms": 1357.0,
+        "p95_ms": 1484
+      }
+    },
+    {
+      "id": "S30",
+      "start_frame": 5832,
+      "end_frame": 6000,
+      "frame_count": 168,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "L4",
+        "sample_limit": 36,
+        "start_ms": 17835836,
+        "end_ms": 18053293,
+        "encoded_ms": 18171373,
+        "frame_time_ms": 216786,
+        "median_ms": 1283.0,
+        "p95_ms": 1363
+      }
+    },
+    {
+      "id": "S31",
+      "start_frame": 6000,
+      "end_frame": 6192,
+      "frame_count": 192,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "L4",
+        "sample_limit": 38,
+        "start_ms": 18132709,
+        "end_ms": 18497631,
+        "encoded_ms": 18559274,
+        "frame_time_ms": 363751,
+        "median_ms": 1831.5,
+        "p95_ms": 2338
+      }
+    },
+    {
+      "id": "S32",
+      "start_frame": 6192,
+      "end_frame": 6336,
+      "frame_count": 144,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "L4",
+        "sample_limit": 48,
+        "start_ms": 14375965,
+        "end_ms": 14615319,
+        "encoded_ms": 14687577,
+        "frame_time_ms": 237364,
+        "median_ms": 1633.0,
+        "p95_ms": 1660
+      }
+    },
+    {
+      "id": "S33",
+      "start_frame": 6336,
+      "end_frame": 6552,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "L4",
+        "sample_limit": 36,
+        "start_ms": 14677802,
+        "end_ms": 15243450,
+        "encoded_ms": 15354071,
+        "frame_time_ms": 562206,
+        "median_ms": 2554.0,
+        "p95_ms": 2868
+      }
+    },
+    {
+      "id": "S34",
+      "start_frame": 6552,
+      "end_frame": 6768,
+      "frame_count": 216,
+      "source": "cycles",
+      "voice_cues": 1,
+      "render": {
+        "device": "L4",
+        "sample_limit": 34,
+        "start_ms": 15291326,
+        "end_ms": 15568808,
+        "encoded_ms": 15648086,
+        "frame_time_ms": 276626,
+        "median_ms": 1275.0,
+        "p95_ms": 1308
+      }
+    },
+    {
+      "id": "S35",
+      "start_frame": 6768,
+      "end_frame": 6960,
+      "frame_count": 192,
+      "source": "cycles",
+      "voice_cues": 2,
+      "render": {
+        "device": "L4",
+        "sample_limit": 46,
+        "start_ms": 15621237,
+        "end_ms": 15881622,
+        "encoded_ms": 15966193,
+        "frame_time_ms": 260024,
+        "median_ms": 1359.0,
+        "p95_ms": 1380
+      }
+    },
+    {
+      "id": "S36",
+      "start_frame": 6960,
+      "end_frame": 7200,
+      "frame_count": 240,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "L4",
+        "sample_limit": 42,
+        "start_ms": 15937091,
+        "end_ms": 16203437,
+        "encoded_ms": 16364966,
+        "frame_time_ms": 266152,
+        "median_ms": 1105.0,
+        "p95_ms": 1127
+      }
+    },
+    {
+      "id": "S37",
+      "start_frame": 7200,
+      "end_frame": 7392,
+      "frame_count": 192,
+      "source": "ink",
+      "voice_cues": 1,
+      "render": null
+    },
+    {
+      "id": "S38",
+      "start_frame": 7392,
+      "end_frame": 7968,
+      "frame_count": 576,
+      "source": "cycles",
+      "voice_cues": 0,
+      "render": {
+        "device": "L4",
+        "sample_limit": 24,
+        "start_ms": 16284480,
+        "end_ms": 16888112,
+        "encoded_ms": 17089217,
+        "frame_time_ms": 601111,
+        "median_ms": 1037.0,
+        "p95_ms": 1058
+      }
+    }
+  ]
+}
