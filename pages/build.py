@@ -30,8 +30,8 @@ def load(path):
     return json.loads(source(path).read_text(encoding="utf-8-sig"))
 
 
-def text(value):
-    expect(isinstance(value, str) and value.strip(), "Expected non-empty text")
+def text(value, field="text"):
+    expect(isinstance(value, str) and value.strip(), f"Expected non-empty {field}")
     return value.strip()
 
 
@@ -141,6 +141,23 @@ def dialogue_notes(folder, shots, cues, fps):
     return groups
 
 
+def trail(spec, shots):
+    """A film's own sequence of questions. Several steps may revisit a single shot."""
+    expect(isinstance(spec, dict), "Expected a trail object")
+    steps = spec.get("steps")
+    expect(isinstance(steps, list) and steps, "Expected at least one item in trail.steps")
+    public = {k: text(spec.get(k), "trail." + k) for k in ("title", "prompt", "closing")}
+    public["steps"] = []
+    for i, step in enumerate(steps):
+        field = f"trail.steps[{i}]"
+        expect(isinstance(step, dict), f"Expected an object at {field}")
+        key = step.get("shot")
+        expect(isinstance(key, str) and key in shots, f"Unknown {field}.shot")
+        public["steps"].append(dict(shot=key, ask=text(step.get("ask"), field + ".ask"),
+                                     reveal=text(step.get("reveal"), field + ".reveal")))
+    return public
+
+
 def collect(folder, cfg):
     """Select only fields shown in the public interface, never the input directory."""
     slug = folder.name
@@ -213,6 +230,8 @@ def collect(folder, cfg):
                  chapters=[dict(id=k, name=v) for k, v in chapters.items()],
                  units=units, shots=list(shots.values()), cover=cover, cues=cues,
                  pairs=pairs, comparison=compare(spec, sound, shots, fps) if spec else None)
+    if "trail" in cfg:
+        study["trail"] = trail(cfg["trail"], shots)
     if cfg.get("dialogues") is True:
         expect(slug == "huiwen" and study["comparison"] and study["comparison"]["offsets"],
                "Huiwen needs a double listening comparison")
@@ -311,17 +330,28 @@ def build(cases, output):
             shutil.copyfile(frame_image(cases/slug, "strip"), dest/"images"/"strip.webp")
         snapshot = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         special = "dialogues" in data
+        extras = []
+        nav, section = "", ""
+        if "trail" in data:
+            extras.append("trail")
+            nav = f'<a id="trail-link" href="#trail">{esc(data["trail"]["title"])} ↓</a>'
+            section = '<section id="trail" aria-labelledby="trail-title"></section>'
         if special:
-            for name in ("huiwen.css", "huiwen.js"):
+            extras.append("huiwen")
+            nav = ('<nav class="chap-nav" aria-label="回问专题"><a href="#Q1">九组对读</a>'
+                   '<a href="#lab">两秒试听</a><a href="#recut">开场改剪</a>'
+                   '<a href="#your-turn">我的回问</a>' + nav + '</nav>')
+            section += source(HERE/"huiwen.html").read_text(encoding="utf-8")
+        for extra in extras:
+            for name in (extra + ".css", extra + ".js"):
                 shutil.copyfile(source(HERE/name), dest/name)
         page = render("handbook.html", **common, slug=slug, film=esc(data["title"]),
                       label=esc(film["label"]), intro=esc(film["intro"]), watch=watch(film),
                       cover=data["cover"], stats=stats(data), study=snapshot.replace("<", r"\u003c"),
-                      feature_css='<link rel="stylesheet" href="huiwen.css">' if special else "",
-                      feature_js='<script src="huiwen.js"></script>' if special else "",
-                      intro_nav='<nav class="chap-nav" aria-label="回问专题"><a href="#Q1">九组对读</a><a href="#lab">两秒试听</a><a href="#recut">开场改剪</a><a href="#your-turn">我的回问</a></nav>' if special else "",
+                      feature_css="\n".join(f'<link rel="stylesheet" href="{e}.css">' for e in extras),
+                      feature_js="\n".join(f'<script src="{e}.js"></script>' for e in extras),
+                      intro_nav=nav, section=section,
                       related='<button class="jump" id="related" hidden></button>' if special else "",
-                      section=source(HERE/"huiwen.html").read_text(encoding="utf-8") if special else "",
                       after=source(HERE/"reflection.html").read_text(encoding="utf-8") if special else "",
                       guide="发问依据与声音时间" if special else "原文依据与人声时间",
                       compare=('<a href="#dialogues">对读</a>' if special else

@@ -1,0 +1,29 @@
+#trail-link,#trail-shot{display:inline-flex;align-items:center;min-height:44px;color:var(--hot);font-size:15px}
+main>#trail-link{margin:-8px 0 20px;border-block:1px solid var(--edge);font-weight:600}
+#trail-link:hover,#trail-shot:hover{text-decoration:underline;text-underline-offset:4px}
+#trail{padding:32px 0 40px;scroll-margin-top:10px;border-bottom:1px solid var(--edge)}
+#trail [hidden]{display:none}
+#trail-head,#trail-controls{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+#trail-head,#trail-status,#trail-controls button{color:var(--hot);font-size:14px}
+#trail-head span{font-weight:600;letter-spacing:.05em}
+#trail-address{width:100%;padding:8px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);font:inherit}
+#trail-title{margin:6px 0 10px;font-size:clamp(25px,3vw,42px);text-wrap:balance}
+#trail-prompt{max-width:52em;color:var(--muted)}
+#trail-body{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:4%;margin-top:24px;scroll-margin-top:20px}
+#trail-still{display:block;width:100%;aspect-ratio:2.2;object-fit:contain;background:#0e1819;border-radius:5px}
+#trail-progress{font:14px/1.7 var(--mono);color:var(--hot)}
+#trail-ask{margin:8px 0 18px;color:var(--ink);font:600 clamp(20px,2vw,28px)/1.5 var(--serif)}
+#trail-reveal{font-size:15px;padding:8px 18px;border:1px solid var(--ink);border-radius:5px;color:var(--paper);background:var(--ink)}
+#trail-reveal[aria-expanded=true]{background:transparent;border-color:var(--edge);color:var(--ink)}
+#trail-reveal:hover{background:var(--hot);color:var(--paper);border-color:var(--hot)}
+#trail-answer{margin-top:16px;line-height:1.8}
+#trail-closing{padding:14px 18px;margin-top:6px;background:var(--surface);border-left:3px solid var(--hot)}
+#trail-controls{margin-top:12px}
+#trail-next,#trail-restart{margin-left:auto;font-weight:600}
+@media(max-width:760px){
+ #trail{padding:20px 0 28px}
+ #trail-body{grid-template-columns:1fr;gap:16px;margin-top:16px}
+ #trail-head{gap:0 8px;font-size:13px}
+ #trail-ask{margin:6px 0 12px}
+ main>#trail-link{margin:0 0 14px}
+}
