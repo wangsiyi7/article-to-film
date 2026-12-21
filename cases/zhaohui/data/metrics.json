@@ -1,0 +1,93 @@
+{
+  "title": "曌·慧",
+  "seconds": 449.0,
+  "fps": 24,
+  "frames": 10776,
+  "shot_count": 76,
+  "chapters": [
+    {
+      "id": "A",
+      "name": "题记与序",
+      "first": "S01",
+      "start_frame": 0,
+      "frames": 1320,
+      "voice_starts": 8,
+      "last": "S09",
+      "end_frame": 1320,
+      "render_interval_seconds": 650.49
+    },
+    {
+      "id": "B",
+      "name": "惊鸿一瞥",
+      "first": "S10",
+      "start_frame": 1320,
+      "frames": 1632,
+      "voice_starts": 13,
+      "last": "S21",
+      "end_frame": 2952,
+      "render_interval_seconds": 867.02
+    },
+    {
+      "id": "C",
+      "name": "遗世独立",
+      "first": "S22",
+      "start_frame": 2952,
+      "frames": 1440,
+      "voice_starts": 10,
+      "last": "S30",
+      "end_frame": 4392,
+      "render_interval_seconds": 652.57
+    },
+    {
+      "id": "D",
+      "name": "暗香疏影",
+      "first": "S31",
+      "start_frame": 4392,
+      "frames": 1728,
+      "voice_starts": 14,
+      "last": "S44",
+      "end_frame": 6120,
+      "render_interval_seconds": 1183.31
+    },
+    {
+      "id": "E",
+      "name": "罹难凛霜",
+      "first": "S45",
+      "start_frame": 6120,
+      "frames": 1272,
+      "voice_starts": 11,
+      "last": "S55",
+      "end_frame": 7392,
+      "render_interval_seconds": 1269.53
+    },
+    {
+      "id": "F",
+      "name": "寤寐难安",
+      "first": "S56",
+      "start_frame": 7392,
+      "frames": 1200,
+      "voice_starts": 9,
+      "last": "S62",
+      "end_frame": 8592,
+      "render_interval_seconds": 589.1
+    },
+    {
+      "id": "G",
+      "name": "尾章与后记",
+      "first": "S63",
+      "start_frame": 8592,
+      "frames": 2184,
+      "voice_starts": 13,
+      "last": "S76",
+      "end_frame": 10776,
+      "render_interval_seconds": 1206.57
+    }
+  ],
+  "voice_cues": 78,
+  "units": 25,
+  "mean_shot_s": 5.908,
+  "voice_seconds": 248.834,
+  "video_edition": "4K 电影版",
+  "subtitle_cues": 138,
+  "provenance": "电影版分镜表、声音定稿与既有复盘的章节实测。按章统计，未推断每个镜头的成本。"
+}
