@@ -1,12 +1,12 @@
 [![文章成片 · Article to Film — 给作者与 AI Agent 的电影制作手册，封面取自字帧 02《那天我第一次怀旧》](cases/first-nostalgia/images/cover.jpg)](https://wangsiyi7.github.io/article-to-film/)
 
 <p align="center">
-  <a href="https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/"><img src="docs/open-handbook.svg" alt="在线打开《那天我第一次怀旧》镜头手册，无需下载" width="364"></a>
+  <a href="https://wangsiyi7.github.io/article-to-film/"><img src="docs/open-handbook.svg" alt="在线打开全部交互式镜头手册，无需下载" width="364"></a>
 </p>
 
 <p align="center">
   <a href="https://wangsiyi7.github.io/article-to-film/"><strong>全部手册</strong></a> ·
-  <a href="cases/first-nostalgia/guides/retrospective.md"><strong>复盘</strong></a> ·
+  <a href="cases/README.md"><strong>片例与复盘</strong></a> ·
   <a href="AGENTS.md">Agent 入口</a> ·
   <a href="https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip">下载</a> ·
   <a href="README.en.md">English</a>
@@ -19,6 +19,16 @@
 - **看作品**　[完整影片](https://www.bilibili.com/video/BV1vfm9zEECz/) → [38 镜选帧](cases/first-nostalgia/shots.md) → [一次重做](cases/first-nostalgia/guides/retrospective.md#s23-为什么从头重做)
 - **做改编**　[任务](#复制给你的-agent) → [映射卡](skills/article-to-film/assets/literary-map.md) → [镜头卡](skills/article-to-film/assets/shot-card.md)
 - **用工具**　[本地入门](#先跑通一个小项目) → [素材与剪辑](docs/workflow.md) → [见意审片](studio/README.md)
+
+## 三部电影，三种重看方式
+
+| [字帧 00 · 陈情](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) | [字帧 01 · 曌·慧](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) | [字帧 02 · 第一次怀旧](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) |
+| --- | --- | --- |
+| [![街坊和少年视线相遇](cases/chenqing/images/S213.webp)](https://wangsiyi7.github.io/article-to-film/cases/chenqing/#S213) | [![慧与白鹤雪地共舞](cases/zhaohui/images/S40.webp)](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/#S40) | [![旧电视里飞过一双燕子](cases/first-nostalgia/images/S09.webp)](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S09) |
+| 303 镜 · 20 章 | 76 镜 · 7 章 | 38 镜 · 6 章 |
+| 同一句邀请，前后为何不同？[对照](https://wangsiyi7.github.io/article-to-film/cases/chenqing/#compare) | 风声先于画面停下。[对照](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/#compare) | 同样八秒，第三声变了。[对照](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare) |
+
+点片名打开镜头手册。可按镜号、时间或关键词查找，放大选帧，复制单镜链接或 JSON。[全部案例与复盘](cases/README.md) · [给 Agent 的跨片练习](cases/README.md#从一个剪辑问题选镜头)
 
 ## 字帧 02　那天我第一次怀旧
 
@@ -103,8 +113,8 @@ python -B studio/studio.py "/path/to/film.studio.json"
 
 | 系列 | 作品 | 时长 | 从哪个问题看起 |
 | --- | --- | ---: | --- |
-| 字帧 00 | [陈情：我的世界观](https://www.bilibili.com/video/BV1KnUMzrEDv/) | 17:30 | 长篇叙述怎样分段，前后情绪才接得上？ |
-| 字帧 01 | [曌·慧](https://www.bilibili.com/video/BV1R1UMzWE7p/) | 07:29 | 哪些原句可以交给停顿？[复盘](https://github.com/wangsiyi7/article-to-film-review) · [下载 MP4](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) |
+| 字帧 00 | [陈情：我的世界观](https://www.bilibili.com/video/BV1KnUMzrEDv/) | 17:30 | 谁让少年坐在这里？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) · [复盘](cases/chenqing/guides/retrospective.md) |
+| 字帧 01 | [曌·慧](https://www.bilibili.com/video/BV1R1UMzWE7p/) | 07:29 | 怎样拍一场共舞？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) · [复盘](https://github.com/wangsiyi7/article-to-film-review) · [下载 MP4](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) |
 | 字帧 02 | [那天我第一次怀旧](https://www.bilibili.com/video/BV1vfm9zEECz/) | 05:32 | 如何让观众也拥有一段记忆？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [复盘](cases/first-nostalgia/guides/retrospective.md) |
 | 如果把结果拿走 | [回问](https://www.bilibili.com/video/BV1dLm9zmEzT/) | 13:07 | 同一个问题如何通过两段独立对话展开？ |
 

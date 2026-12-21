@@ -1,8 +1,12 @@
 # 在线镜头手册维护指南
 
-[全部手册](https://wangsiyi7.github.io/article-to-film/) · [字帧 02](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [查看部署记录](https://github.com/wangsiyi7/article-to-film/deployments/github-pages) · [回到仓库](../README.md)
+[全部手册](https://wangsiyi7.github.io/article-to-film/) · [字帧 00](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) · [字帧 01](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) · [字帧 02](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [查看部署记录](https://github.com/wangsiyi7/article-to-film/deployments/github-pages) · [回到仓库](../README.md)
 
 给每部电影一个固定目录。主分支合入新的公开案例后，运行一次发布命令，目录、封面、章节与镜头页一起更新。无需修改首页、旧片或部署脚本。网页托管的是逐镜图文与可选电平数据。看正片的链接指向作者选择的放映平台。
+
+## 在线阅片
+
+在[三片索引](../cases/README.md)选择作品。搜索支持镜号、分秒或关键词。例如在《陈情》中输入 S050、50 或 02:20.250 可到同一镜。用回车或匹配按钮切换关键词结果。点击主图放大，左右方向键换镜，Esc 退出。缩略条一次载入小图集，单镜按需取大图。公开表的校验与导出见 [study.py](study.py)。
 
 ## 新片最少需要三个文件
 
@@ -65,6 +69,8 @@ cases/
 
 ## 可选功能
 
+用 [study.py](study.py) 检查各片时间与素材，可按镜号提取、导出练习。示例见[案例索引](../cases/README.md)。
+
 参照 [first-nostalgia/handbook.json](../cases/first-nostalgia/handbook.json)，按实际需要加入以下字段。切勿直接照搬上一部的片名、镜号或授权。
 
 | 字段 | 用途 |
@@ -73,9 +79,16 @@ cases/
 | `highlights` | 目录上的精选镜头，每项包含 shot、title、note，点击直达镜号。建议 2 至 4 项。 |
 | `pairs` | 成对的镜号数组，如 `[["S01","S09"]]`。点对照可往返，同一镜不能重复指定。 |
 | `voice` | 设为 true 时，从 `data/sound.json` 读取 cues，每项为 start、end 秒和 role 意图。跨切点的记录会在两镜展示。 |
-| `comparison` | 两个等长镜头的电平实验。必须有 shots、title、note、at 与 window。后两个量均为镜内秒数。 |
+| `comparison` | 比较两条等长的电平序列。需要 shots、title、note、at 与 window。可用 duration 指定从镜头起点开始的等长选段，不能超过任一镜。时间都用秒。 |
+| `strip_columns` | 可选，加速长片缩略条。图片名为 images/strip.webp，按放映顺序从左到右逐行平铺，行数为镜数除列数向上取整，末行补空，不加间距。帧序变更时重建。 |
 
-声音对照另需 [sound.json](../cases/first-nostalgia/data/sound.json) 中的 envelope。step 是每格的秒数。两个镜号各对应等长的 RMS dBFS 数列，每列最多 4096 格，必须刚好覆盖整镜。比较窗的起点和长度都要落在格线上。网页按线性功率合并各格再换算成分贝。图中读数为摘要，听感仍需回看原片。
+声音对照另需 [sound.json](../cases/first-nostalgia/data/sound.json) 中的 envelope。step 是每格的秒数。两个镜号各对应等长的 RMS dBFS 数列，每列最多 4096 格，默认覆盖整镜，指定 duration 时必须刚好覆盖该时长。比较窗的起点和长度都要落在格线上。网页按线性功率合并各格再换算成分贝。图中读数为摘要，听感仍需回看原片。
+
+《陈情》共 303 镜，示例命令在其案例目录运行。已生成的图集不要覆盖。重新制作时先在目录外检查新文件，再替换并验证章节与首尾帧。三位镜号格式为 S001–S303。
+
+```sh
+ffmpeg -n -start_number 1 -i "images/S%03d.webp" -vf "scale=216:108:flags=lanczos,tile=12x26:nb_frames=303" -frames:v 1 -vcodec libwebp -quality 74 ../strip-preview.webp
+```
 
 ## 预览和发布
 

@@ -127,6 +127,54 @@ class Handbooks(unittest.TestCase):
         self.assertIn(("commit-tree","new-tree","-p","parent","-m","Build shot handbooks from source"),
                       history)
 
+    def test_registered_handbooks(self):
+        import study
+        for slug, total, chapters, cues, pair, span in [
+            ("chenqing", 303, 20, 238, ("S001","S050"), 2.75),
+            ("zhaohui", 76, 7, 78, ("S50","S51"), 3.25),
+            ("first-nostalgia",38, 6, 34, ("S09","S26"), 8)
+        ]:
+            with self.subTest(slug=slug):
+                case = study.entry(slug)
+                stats = study.check(case)
+                self.assertEqual((stats["shots"],stats["chapters"],stats["cues"]),
+                                 (total,chapters,cues))
+                t = case["study"]
+                a,b = pair
+                self.assertEqual(t["pairs"][a], b)
+                self.assertEqual(t["pairs"][b], a)
+                exp = t["comparison"]
+                self.assertEqual(exp["ids"], [a,b])
+                self.assertAlmostEqual(len(exp["series"][0])*exp["step"], span)
+                if slug != "first-nostalgia":
+                    self.assertEqual(t["strip_columns"],12)
+                out = self.root / slug
+                study.export(t, out)
+                self.assertEqual(len(json.loads((out/"shots.json").read_text(encoding="utf-8"))),total)
+                self.assertEqual(json.loads((out/"study-dialog.json").read_text(encoding="utf-8"))[-1][1],
+                                 stats["seconds"])
+                with self.assertRaises(ValueError):
+                    study.export(t, out)
+
+    def test_short_comparison_is_explicit(self):
+        from build import compare
+        meta = dict(shots=["S01","S02"], at=0, window=.25, title="Two windows",note="RMS")
+        shots = dict(S01=dict(start_frame=0,end_frame=24), S02=dict(start_frame=24,end_frame=72))
+        sound = dict(envelope=dict(step=.05,S01=[-20]*20,S02=[-21]*20))
+        with self.assertRaises(ValueError):
+            compare(meta, sound, shots, 24)
+        self.assertEqual(compare(dict(meta,duration=1),sound,shots,24)["count"],5)
+        with self.assertRaises(ValueError):
+            compare(dict(meta,duration=2),sound,shots,24)
+        with self.assertRaises(ValueError):
+            compare(dict(meta,duration=1,at=.9),sound,shots,24)
+
+    def test_voice_crosses_cut(self):
+        import study
+        t = study.entry("first-nostalgia")["study"]
+        a, b = [study.card(t,s) for s in t["shots"][9:11]]
+        self.assertEqual(a["voice"][-1]["id"], b["voice"][0]["id"])
+
     def test_public_links(self):
         films = build(ROOT/"cases", self.dest)
         first = next(f for f in films if f["slug"] == "first-nostalgia")

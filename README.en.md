@@ -2,11 +2,21 @@
 
 # Article to Film
 
-**[Open the interactive shot handbook →](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/)** · [All handbooks](https://wangsiyi7.github.io/article-to-film/) · [Compare sound levels](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare)
+**[Open all interactive shot handbooks →](https://wangsiyi7.github.io/article-to-film/)** · [All handbooks](https://wangsiyi7.github.io/article-to-film/) · [Compare sound levels](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare)
 
 [中文首页](README.md)　·　[Agent instructions](AGENTS.md)　·　[Film catalogue](README.md#公开片例)　·　[Download ZIP](https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip)
 
 Find the sentence that changes how a reader understands a story. Decide when a viewer should make that discovery. This toolkit connects close reading, shot planning, production handoffs, a local rough cut and a review canvas. The editorial material is primarily in Chinese.
+
+## Three films, 417 shots
+
+| Film | Timing | Study a decision |
+| --- | --- | --- |
+| [Chenqing · My Worldview](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) | 303 shots / 17:30 | [One invitation, two contexts](https://wangsiyi7.github.io/article-to-film/cases/chenqing/#compare) |
+| [Zhao Hui](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) | 76 shots / 07:29 | [A crane and a girl move together](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/#S40) |
+| [The Day I First Felt Nostalgic](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) | 38 shots / 05:32 | [When a note becomes a drip](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare) |
+
+Search by ID, time or Chinese keyword. Click a frame to enlarge it. Select **复制链接** for a deep link and **复制镜头卡** for JSON. From the repository root, run `python -B pages/study.py check` to verify the three studies. See [editorial comparisons and export commands](cases/README.md).
 
 ## A film in 38 shots
 

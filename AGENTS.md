@@ -9,7 +9,7 @@
 
 ## 需要已完成的作品作参照时
 
-先按问题取一对镜头。拍人物关系可运行 `python -B cases/first-nostalgia/case.py shot S08 S32`，复用画面并改变声音可取 S09 和 S26。入口见[给接片 Agent 的任务单](cases/first-nostalgia/guides/agent.md)。本地先运行 `python -B cases/first-nostalgia/case.py check` 核对公开表。复盘按[实际执行与指标](cases/first-nostalgia/guides/retrospective.md)解释，勿把并行覆盖率当作硬件利用率。
+先看[按问题选片的索引](cases/README.md)。从根目录运行 `python -B pages/study.py shot chenqing S001 S050` 研究同声异义，或用 `python -B pages/study.py shot zhaohui S40 S46` 研究舞步与天气。输入仅需所选镜头，不要求把全片数据装入上下文。拍人物关系可运行 `python -B cases/first-nostalgia/case.py shot S08 S32`，复用画面并改变声音可取 S09 和 S26。入口见[给接片 Agent 的任务单](cases/first-nostalgia/guides/agent.md)。本地先运行 `python -B cases/first-nostalgia/case.py check` 核对公开表。复盘按[实际执行与指标](cases/first-nostalgia/guides/retrospective.md)解释，勿把并行覆盖率当作硬件利用率。
 
 先说明怎样迁移方法，再为新文章设计新的道具、动作和时长。案例的 `export` 是独立学习目录，里面的镜头名与取景笔记不能替代文学映射。示例人物、音色、额度与授权不继承。未要求片例时不必读取整套数据。
 
