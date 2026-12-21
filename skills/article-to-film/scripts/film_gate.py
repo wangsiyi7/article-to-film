@@ -98,7 +98,16 @@ def verify(path):
                 must(set(keys)<=set(poses),'missing motion')
                 marks=evidence([poses[k] for k in keys])
                 must(len(set(marks))==len(keys),'motion hashes must be distinct')
-    return {'project':doc['project_id'],'scope':scope,'version':doc['version'],'evidence':'VERIFIED','art_approval':'REQUIRES_INDEPENDENT_HUMAN_OR_VISUAL_REVIEW'}
+    result = dict(project=doc['project_id'], scope=scope, version=doc['version'],
+                  evidence='VERIFIED', art_approval='REQUIRES_INDEPENDENT_HUMAN_OR_VISUAL_REVIEW')
+    if scope == 'final':
+        result['after_independent_acceptance'] = {
+            'stage': 'L11',
+            'protocol': 'references/protocols/10-shot-handbook.md',
+            'action': 'Design and prepare the film-specific handbook unless excluded by scope.',
+            'publication': 'Check current or applicable standing authorization for the target.',
+        }
+    return result
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)

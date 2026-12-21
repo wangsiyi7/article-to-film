@@ -1,4 +1,4 @@
 interface:
   display_name: "文章转电影"
-  short_description: "逐段理解原文，管理候选素材、连续试拍、电影级三维验真与独立复审"
-  default_prompt: "使用 $article-to-film 和 v3.0 协议，先精读原文并反查删节，再做候选对照、连续镜段和独立验收。按本轮阶段推进，证据不足不放行。"
+  short_description: "逐段改编、电影级三维验真、独立复审与随片交互式镜头手册"
+  default_prompt: "使用 $article-to-film 和 v3.0 协议，先精读原文并反查删节，再做候选对照、连续镜段和独立验收。按本轮阶段推进，证据不足不放行。完成成片时同步制作专属手册，在授权范围内后台更新 GitHub Pages。"

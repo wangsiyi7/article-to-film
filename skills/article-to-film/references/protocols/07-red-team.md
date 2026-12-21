@@ -50,3 +50,7 @@ python -B scripts/film_gate.py "D:/vibecoding/film/review/release.json"
 纯素材项目使用 footage，顶层必须省略 geometry，空数组或 null 同样被拒绝。C 关仍须提供 kind 为 geometry 的不适用说明，逐项列出实际媒介与复核依据。包含任何三维资产时用 cg 或 hybrid 并提交验真清单。工具不能判断被故意隐瞒的三维来源，须由审查人将 B 关清单、时间轴、原片和 C 关记录交叉核对。修改像素或伪造身份规避哈希与独立审核的行为必须退回。
 
 涉及文学改编或共审先执行[见意逐句校读](08-author-review.md)。人物素材入库、剪辑和复验须执行[动作语义与典故复核](09-action-semantics.md)，记录可见手势、表情、语境与禁用帧段，异常须返工。
+
+## 正片放行后
+
+通过检查的 final 回执会给出 after_independent_acceptance。独立复审、正式放映版和 L10 交付均已确认时，默认接着执行 [L11 随片交互手册](10-shot-handbook.md)。若明确只做阶段任务，以本次终点为准。trial 不进入正式手册交付。该字段只提示后续工作，不证明已审片，也不会上传资料或授予发布权限。

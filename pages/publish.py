@@ -14,7 +14,9 @@ REMOTE = "https://github.com/wangsiyi7/article-to-film.git"
 
 def git(*args, data=None):
     return subprocess.check_output(
-        ["git", *args], cwd=ROOT, input=data, timeout=180
+        ["git", *args], cwd=ROOT, input=data, timeout=180,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never"},
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
     ).decode("utf-8").strip()
 
 
