@@ -219,6 +219,11 @@ footer.wrap a{margin-left:0}
 }
 @media(forced-colors:active){.primary{border:1px solid ButtonText}}
 
+.hero h2 span{display:block;font-size:.66em;margin-top:5px;color:#fae4bf;text-wrap:balance}
+#huiwen .hero .copy{padding-block:32px}
+#huiwen .intro{max-width:21em}
+#huiwen .hero>img{object-position:58% center}
+@media(max-width:770px){#huiwen .hero .copy{padding-block:8px 24px}.hero h2 span{display:inline;margin-left:.65em}}
 /* Film switcher and long-timeline navigation. */
 .library .catalog{border-block:1px solid var(--edge);gap:0 26px;margin:0 0 26px}
 .library .catalog a{color:var(--ink);border:0;padding:13px 0;font-size:15px}

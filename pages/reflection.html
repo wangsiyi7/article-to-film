@@ -1,0 +1,36 @@
+<p class="footnote result">原工程复核 · 无损总混中两段各 96,000 个双声道采样帧，逐样本对比差异为零。电平图本身只能说明每格能量相同。</p>
+<section id="recut" class="specific" aria-labelledby="recut-title">
+  <p class="small index">03　 /　 从审片意见到剪辑决定</p>
+  <h2 id="recut-title">把开场还给正在观看的人。</h2>
+  <p class="explain">看过图解初版，作者提出观众还不知道他为什么发问。<a href="#S096">回看这条反馈</a>。下面比较随后两版的同一段时间，看看终剪给“发问之前”留了什么。</p>
+  <div class="editions">
+    <div><span>写实版　/　旧剪</span><h3 id="then"></h3><p id="then-note"></p></div>
+    <div><span>原片版　/　终剪</span><h3 id="now"></h3><p id="now-note"></p></div>
+  </div>
+  <div class="rails">
+    <span>旧剪</span><svg id="old-cuts" aria-hidden="true" viewBox="0 0 1213 34" preserveAspectRatio="none"></svg>
+    <span>终剪</span><svg id="new-cuts" aria-hidden="true" viewBox="0 0 1213 34" preserveAspectRatio="none"></svg>
+  </div>
+  <label class="row edit-label" for="edit-time">逐帧拖动　·　24 fps<output id="edit-out" for="edit-time"></output></label>
+  <input type="range" id="edit-time" min="1143" max="2355" step="1" value="1644">
+  <div class="landmarks" role="group" aria-label="开场改剪的关键帧">
+    <button data-frame="1218">原声进入</button><button data-frame="1644">画面暂停</button>
+    <button data-frame="1784">换到对话框</button><button data-frame="1899">键入首问</button>
+    <button data-frame="2212">切到另一侧</button>
+  </div>
+  <p class="footnote">比较区间从 00:47.625 到 01:38.167 前一帧。色条宽度是各段时长。上轨沿用旧剪片段，下轨按终剪中的观看动作重新分段。文字为编者摘要。<a href="#S010">查看暂停的声画示意 ↗</a></p>
+</section>
+<section id="your-turn" class="specific" aria-labelledby="try-title">
+  <p class="small index">04　 /　 片尾留给你的三问</p>
+  <h2 id="try-title">把结果拿走，再看自己的一件事。</h2>
+  <p class="explain">回答只在当前页中，不上传，也不会自动保存。可以留空，或把问题复制到自己的笔记里。编辑结束后请自行保存。</p>
+  <label class="event-label" for="event">我想起的那件事</label>
+  <input id="event" maxlength="180" autocomplete="off" placeholder="一次考试、一篇作品、一段同行……">
+  <div class="questions">
+    <div><a href="#S038">01　/　回看 S038 ↗</a><label for="q-a">撇开奖品和评价，我还留下了什么？</label><textarea id="q-a" rows="4" autocomplete="off"></textarea></div>
+    <div><a href="#S053">02　/　回看 S053 ↗</a><label for="q-b">如果没有这件事，哪里可能不同？</label><textarea id="q-b" rows="4" autocomplete="off"></textarea></div>
+    <div><a href="#S065">03　/　回看 S065 ↗</a><label for="q-c">下次再遇到，我会在哪一步改选？</label><textarea id="q-c" rows="4" autocomplete="off"></textarea></div>
+  </div>
+  <div class="row return"><button id="copy-reflection">复制回问卡</button><a href="#S102">回到电影的三问 ↗</a></div>
+  <p id="copy-state" role="status"></p><textarea readonly rows="7" id="note-copy" hidden aria-label="回问卡文字"></textarea>
+</section>

@@ -52,7 +52,10 @@ def entry(slug):
 
 
 def card(t, s):
-    return dict(reference=t["title"], fps=t["fps"], **s, pair=t["pairs"].get(s["id"]),
+    extra = {}
+    if "dialogues" in t:
+        extra["dialogues"] = [q for q in t["dialogues"] if q["id"] in s["units"]]
+    return dict(**extra, reference=t["title"], fps=t["fps"], **s, pair=t["pairs"].get(s["id"]),
                 source_notes={u:t["units"][u] for u in s["units"]},
                 voice=[c for c in t["cues"] if c["start"]*t["fps"] < s["end_frame"]
                        and c["end"]*t["fps"] > s["start_frame"]])

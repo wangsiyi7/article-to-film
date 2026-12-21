@@ -1,0 +1,30 @@
+<section id="dialogues" class="specific" aria-labelledby="q-heading">
+  <p class="small index">01　 /　 对话工作台</p>
+  <h2 id="q-heading">从同一件事，读出两条路。</h2>
+  <p class="explain">作者在 ChatGPT 一侧问了 7 次，在 Gemini 一侧问了 8 次。下方按议题配对，两份记录彼此独立。顺序用于阅读，无法推断两个窗口之间谁先发言。</p>
+  <div class="track-nav" role="group" aria-label="选择对读主题" id="turns"></div>
+  <div class="prompt">
+    <div class="row"><span class="small" id="origin-code"></span><button id="link-q">复制本组链接</button></div>
+    <h3 id="question-title" aria-live="polite"></h3>
+    <p id="question"></p>
+  </div>
+  <div class="voices"><article id="chatgpt"></article><article id="gemini"></article></div>
+  <div class="turn"><strong>剪辑判断</strong><p id="next-question"></p></div>
+  <p id="q-status" role="status"></p><input readonly id="q-address" hidden aria-label="本组链接">
+  <p class="footnote">问题与回答均为摘要。C / G 表示作者发给两边的输入，K / J 对应影片里的回答节述。<a href="#S096">H01 审片补记 ↗</a> 另列。</p>
+</section>
+<section id="lab" class="specific" aria-labelledby="lab-title">
+  <p class="small index">02　 /　 两秒试听</p>
+  <h2 id="lab-title">换一张榜单，耳朵会改主意吗？</h2>
+  <p class="explain">依次点 A、B。你能听出区别吗？网页用影片原创示范的九个音重新合成乐句，每次两秒。示范音与历史实验曲目分开。</p>
+  <div class="listen">
+    <div><button id="play-a">▶　试听 A</button><span>03:22.165</span><p id="rank-a" hidden>第 <b>1</b> 名</p></div>
+    <div><button id="play-b">▶　试听 B</button><span>03:28.375</span><p id="rank-b" hidden>第 <b>40</b> 名</p></div>
+  </div>
+  <div class="reveal row"><button id="reveal" aria-expanded="false" aria-controls="ranks">揭开两张榜单</button><span role="status" id="playing"></span></div>
+  <div id="ranks" hidden>
+    <p>A 和 B 共用完全相同的演奏，先前听到的并非实验曲目。研究中，两组听众接触的是同一批 48 首歌，各自只能看见本组的下载信息。52Metro 的《Lockdown》在一个实验组排第 1，在另一个实验组排第 40。两个数字属于平行的组，不能读成同一榜单先后跌了 39 名。</p>
+    <p><a href="https://www.bitbybitbook.com/en/1st-ed/running-experiments/exp-advice/zero-variable-cost/" target="_blank" rel="noopener">研究者的说明 ↗</a>　<a href="#S033">回到电影里的两张榜 ↗</a></p>
+  </div>
+  <p class="footnote">下图来自影片无损总混的实测，和上面的浏览器演示分开。手册只展示电平，逐样本核对结果见下方。</p>
+</section>

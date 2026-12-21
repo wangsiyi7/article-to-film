@@ -12,6 +12,7 @@
 <meta property="og:image" content="${site}cases/$slug/images/$cover.webp">
 <link rel="icon" href="../../mark.svg">
 <link rel="stylesheet" href="../../site.css">
+$feature_css
 </head>
 <body>
 <header><div class="wrap row">
@@ -32,6 +33,7 @@
       </div>
     </div>
   </div>
+  $intro_nav
   <div class="matches" id="matches" hidden>
     <span id="results" role="status"></span><button id="last-hit">上一个</button><button id="next-hit">下一个</button><button id="clear">清除</button>
   </div>
@@ -54,7 +56,7 @@
         <dt>声音</dt><dd id="sound"></dd>
         <dt>切点</dt><dd id="cut"></dd>
       </dl>
-      <button class="jump" id="pair"></button>
+      <button class="jump" id="pair"></button>$related
     </div>
   </section>
   <p id="message" role="status"></p>
@@ -65,12 +67,13 @@
     <div class="row hint"><span id="position"></span><span>每镜一帧　·　左右键换镜</span></div>
   </section>
   <details open>
-    <summary>原文依据与人声时间</summary>
+    <summary>$guide</summary>
     <div class="context">
       <div><h3>意义单元</h3><ul id="origin"></ul></div>
       <div><h3>本镜内可听到的人声</h3><ul id="cues"></ul></div>
     </div>
   </details>
+  $section
   <section id="compare" hidden>
     <p id="compare-tag" class="small index"></p>
     <h2 id="compare-title"></h2>
@@ -82,6 +85,7 @@
     </figure>
     <div class="row foot"><button id="beat">定位差异窗口</button><p id="delta"></p></div>
   </section>
+  $after
 </main>
 <dialog id="lightbox" aria-label="放大选帧">
   <img id="large" alt="">
@@ -92,5 +96,6 @@
 <footer class="wrap"><span>选帧与导演笔记供制作研究。时码以制作版为准。</span><a href="$repo/tree/main/cases/$slug">案例与复盘 ↗</a><a href="#top">回到镜头 ↑</a></footer>
 <script type="application/json" id="study">$study</script>
 <script src="../../viewer.js"></script>
+$feature_js
 </body>
 </html>

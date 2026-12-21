@@ -175,6 +175,80 @@ class Handbooks(unittest.TestCase):
         a, b = [study.card(t,s) for s in t["shots"][9:11]]
         self.assertEqual(a["voice"][-1]["id"], b["voice"][0]["id"])
 
+
+    def test_huiwen_source_and_recut(self):
+        import study
+        item = study.entry("huiwen")
+        t = item["study"]
+        self.assertEqual(study.check(item)["seconds"],787.25)
+        self.assertEqual((len(t["shots"]),len(t["chapters"]),len(t["cues"])),(104,7,80))
+        self.assertEqual(sum(s["source"]=="剪辑示意图" for s in t["shots"]),11)
+        self.assertEqual([(s["start_frame"],s["end_frame"]) for s in t["shots"][7:16]],
+                         list(zip([1143,1218,1644,1684,1732,1784,1860,1899,2212],
+                                  [1218,1644,1684,1732,1784,1860,1899,2212,2356])))
+        self.assertEqual(t["comparison"]["ids"],["S031","S031"])
+        self.assertEqual(t["comparison"]["offsets"], [9703900/48000,10001986/48000])
+        a,b = t["comparison"]["series"]
+        self.assertEqual(len(a),40)
+        self.assertEqual(a,b)
+        self.assertEqual(len(t["dialogues"]),9)
+        self.assertEqual([q["id"] for q in t["dialogues"] if q["relation"]=="单侧"],["Q6","Q7","Q8"])
+        self.assertIsNone(t["dialogues"][5]["gemini"])
+        self.assertIsNone(t["dialogues"][6]["chatgpt"])
+        self.assertEqual(study.card(t,t["shots"][95])["dialogues"],[])
+        self.assertIn("H01",t["shots"][95]["units"])
+        self.assertEqual(study.card(t,t["shots"][55])["dialogues"][0]["id"],"Q4")
+        self.assertEqual(study.card(t,t["shots"][59])["dialogues"][0]["id"],"Q4")
+        self.assertEqual(sum(len(q[k]["responses"]) for q in t["dialogues"]
+                             for k in ("chatgpt","gemini") if q[k]),14)
+        study.export(t,self.dest)
+        self.assertEqual(len(json.loads((self.dest/"shots.json").read_text(encoding="utf-8"))),104)
+
+    def test_dialogue_ownership_and_public_fields(self):
+        import study
+        from build import dialogue_notes
+        from unittest.mock import patch
+        t = study.entry("huiwen")["study"]
+        shots = {s["id"]:s for s in t["shots"]}
+        groups = t["dialogues"]
+        with patch("build.load",return_value=groups):
+            groups[0]["private_note"] = "not public"
+            projected = dialogue_notes(Path(),shots,t["cues"],t["fps"])
+            self.assertNotIn("private_note",projected[0])
+            groups[0]["chatgpt"]["id"] = "G01"
+            with self.assertRaisesRegex(ValueError,"misattributed"):
+                dialogue_notes(Path(),shots,t["cues"],t["fps"])
+            groups[0]["chatgpt"]["id"] = "C01"
+            groups[0]["gemini"]["shot"] = "S015"
+            with self.assertRaisesRegex(ValueError,"misattributed"):
+                dialogue_notes(Path(),shots,t["cues"],t["fps"])
+
+    def test_two_windows_inside_one_shot(self):
+        from build import compare
+        meta = dict(shots=["S01","S01"],at=0,window=.5,title="Test",note="Note",duration=1)
+        shots = dict(S01=dict(start_frame=24,end_frame=72))
+        sound = dict(envelope=dict(step=.5,A=[-9,-2],B=[-9,-2]))
+        with self.assertRaises(ValueError):
+            compare(meta,sound,shots,24)
+        meta["takes"] = [dict(key="A",rate=48000,at_sample=48000),
+                         dict(key="B",rate=48000,at_sample=96000)]
+        self.assertEqual(compare(meta,sound,shots,24)["offsets"],[1,2])
+        for bad in (95999,96001,0,-1):
+            meta["takes"][1]["at_sample"] = bad
+            with self.assertRaises(ValueError):
+                compare(meta,sound,shots,24)
+
+    def test_dialogue_tools_only_on_huiwen(self):
+        films = build(ROOT/"cases", self.dest)
+        for case in films:
+            folder = self.dest/"cases"/case["slug"]
+            body = (folder/"index.html").read_text(encoding="utf8")
+            special = case["slug"]=="huiwen"
+            for marker in ('id="dialogues"','id="edit-time"','id="play-a"','id="your-turn"'):
+                self.assertEqual(marker in body,special)
+            self.assertEqual((folder/"huiwen.js").exists(),special)
+            self.assertEqual((folder/"huiwen.css").exists(),special)
+
     def test_public_links(self):
         films = build(ROOT/"cases", self.dest)
         first = next(f for f in films if f["slug"] == "first-nostalgia")

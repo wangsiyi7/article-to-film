@@ -57,15 +57,23 @@ def frame_image(folder, key):
 
 def compare(spec, sound, shots, fps):
     first, second = spec["shots"]
-    expect(first != second and first in shots and second in shots, "Comparison shots")
+    takes = spec.get("takes")
+    expect(first in shots and second in shots, "Comparison shots")
+    if takes is not None:
+        expect(isinstance(takes, list) and len(takes) == 2 and
+               [w["key"] for w in takes] == ["A","B"], "Expected A and B")
+        expect("duration" in spec, "Use explicit duration for audio inserts")
+    else:
+        expect(first != second, "Duplicate shot without explicit windows")
     env = sound["envelope"]
     step, at, width = map(number, (env["step"], spec["at"], spec["window"]))
     expect(step > 0 and at >= 0 and width > 0, "Comparison timing")
     span = number(spec["duration"]) if "duration" in spec else None
     series = []
-    for key in (first, second):
+    offsets = []
+    for i, key in enumerate((first, second)):
         s = shots[key]
-        bins = [number(v) for v in env[key]]
+        bins = [number(v) for v in env[takes[i]["key"] if takes else key]]
         expect(1 <= len(bins) <= 4096 and all(-200 <= v <= 12 for v in bins),
                f"Invalid RMS bins: {key}")
         # Default to full shots. A declared window compares equal-length
@@ -74,12 +82,63 @@ def compare(spec, sound, shots, fps):
         expected = length if span is None else span
         expect(0 < expected <= length + 1e-8 and math.isclose(len(bins)*step, expected),
                f"Envelope duration: {key}")
+        if takes:
+            rate = integer(takes[i]["rate"])
+            expect(rate > 0, "Invalid audio frequency")
+            ts = integer(takes[i]["at_sample"]) / rate
+            expect(s["start_frame"]/fps <= ts and ts+span <= s["end_frame"]/fps + 1e-8,
+                   "Listening interval outside the shot")
+            offsets.append(ts)
         series.append(bins)
+    if offsets and first == second:
+        expect(offsets[0] + span <= offsets[1], "Overlapping listening intervals")
     n = len(series[0])
     expect(len(series[1]) == n and at+width <= n*step+1e-8 and
            all(math.isclose(v/step, round(v/step)) for v in (at, width)), "Window off grid")
-    return dict(ids=[first, second], step=step, series=series, index=round(at/step),
+    return dict(ids=[first, second], offsets=offsets, step=step, series=series, index=round(at/step),
                 count=round(width/step), title=text(spec["title"]), note=text(spec["note"]))
+
+
+def dialogue_notes(folder, shots, cues, fps):
+    """Publish only short editorial notes, never raw messages or original chat URLs."""
+    events = {}
+    for cue in cues:
+        key = cue["role"].split(" · ")[0]
+        expect(key not in events, "Duplicate speech identifier")
+        events[key] = next(s["id"] for s in shots.values()
+                           if s["start_frame"] <= cue["start"]*fps < s["end_frame"])
+    def excerpt(value):
+        line = text(value)
+        expect(len(line) <= 96 and "://" not in line, "Expected a short editorial summary")
+        return line
+    def event(node, side, seen):
+        key = text(node["id"])
+        expect(re.fullmatch(side + r"[0-9]{2}", key) and key not in seen and
+               key in events and node["shot"] == events[key], f"Unknown or misattributed cue {key}")
+        seen.add(key)
+        return dict(id=key, shot=events[key])
+    groups, used = [], set()
+    for i, q in enumerate(load(folder/"data"/"dialogues.json"), 1):
+        expect(q["id"] == f"Q{i}", "Conversation group order")
+        row = {k:excerpt(q[k]) for k in ("id","title","question","relation","turn")}
+        expect(row["relation"] in {"同题","近题","单侧"}, "Unknown relation")
+        sides = 0
+        for field, writer, speaker in [("chatgpt","C","K"), ("gemini","G","J")]:
+            side = q[field]
+            row[field] = None
+            if side is None:
+                continue
+            sides += 1
+            item = event(side, writer, used)
+            expect(row["id"] in shots[item["shot"]]["units"], "Unlinked prompt")
+            item.update(answer=excerpt(side["answer"]),
+                        responses=[event(r,speaker,used) for r in side["responses"]])
+            row[field] = item
+        expect(sides == (1 if row["relation"] == "单侧" else 2), "Missing side")
+        groups.append(row)
+    expect(groups and used == {k for k in events if re.fullmatch(r"[CGJK][0-9]{2}",k)},
+           "Unaccounted prompts or edited responses")
+    return groups
 
 
 def collect(folder, cfg):
@@ -154,6 +213,10 @@ def collect(folder, cfg):
                  chapters=[dict(id=k, name=v) for k, v in chapters.items()],
                  units=units, shots=list(shots.values()), cover=cover, cues=cues,
                  pairs=pairs, comparison=compare(spec, sound, shots, fps) if spec else None)
+    if cfg.get("dialogues") is True:
+        expect(slug == "huiwen" and study["comparison"] and study["comparison"]["offsets"],
+               "Huiwen needs a double listening comparison")
+        study["dialogues"] = dialogue_notes(folder, shots, cues, fps)
     return dict(slug=slug, order=integer(cfg.get("order", 0)), label=text(cfg["label"]),
                 intro=text(cfg["intro"]), watch=watch, highlights=highlights, study=study)
 
@@ -194,6 +257,10 @@ def feature(film):
     data = film["study"]
     url = "cases/" + film["slug"] + "/"
     title = esc(data["title"])
+    heading = title
+    if "dialogues" in data and " · " in title:
+        main, sub = title.split(" · ", 1)
+        heading = f'{main}<span>{sub}</span>'
     image = url + "images/" + data["cover"] + ".webp"
     cards = []
     for h in film["highlights"]:
@@ -210,7 +277,7 @@ def feature(film):
 <img src="{image}" alt="{title}选帧" width="1056" height="480">
 <div class="copy">
 <p class="kicker">{esc(film["label"])}　 /　 {stats(data)}</p>
-<h2>{title}</h2>
+<h2>{heading}</h2>
 <p class="intro">{esc(film["intro"])}</p>
 <div class="actions"><a class="primary" href="{url}">打开镜头手册　→</a>{watch(film)}</div>
 </div></div>{jumps}</article>'''
@@ -243,10 +310,22 @@ def build(cases, output):
         if data["strip_columns"]:
             shutil.copyfile(frame_image(cases/slug, "strip"), dest/"images"/"strip.webp")
         snapshot = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        special = "dialogues" in data
+        if special:
+            for name in ("huiwen.css", "huiwen.js"):
+                shutil.copyfile(source(HERE/name), dest/name)
         page = render("handbook.html", **common, slug=slug, film=esc(data["title"]),
                       label=esc(film["label"]), intro=esc(film["intro"]), watch=watch(film),
                       cover=data["cover"], stats=stats(data), study=snapshot.replace("<", r"\u003c"),
-                      compare='<a href="#compare">声音对照</a>' if data["comparison"] else "")
+                      feature_css='<link rel="stylesheet" href="huiwen.css">' if special else "",
+                      feature_js='<script src="huiwen.js"></script>' if special else "",
+                      intro_nav='<nav class="chap-nav" aria-label="回问专题"><a href="#Q1">九组对读</a><a href="#lab">两秒试听</a><a href="#recut">开场改剪</a><a href="#your-turn">我的回问</a></nav>' if special else "",
+                      related='<button class="jump" id="related" hidden></button>' if special else "",
+                      section=source(HERE/"huiwen.html").read_text(encoding="utf-8") if special else "",
+                      after=source(HERE/"reflection.html").read_text(encoding="utf-8") if special else "",
+                      guide="发问依据与声音时间" if special else "原文依据与人声时间",
+                      compare=('<a href="#dialogues">对读</a>' if special else
+                               '<a href="#compare">声音对照</a>' if data["comparison"] else ""))
         (dest/"index.html").write_text(page, encoding="utf-8")
         print(f'{slug}  {stats(data)}')
     return films
