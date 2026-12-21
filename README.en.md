@@ -52,6 +52,10 @@ The check validates the public study data. It does not certify a film. The expor
 
 [Add a film to the published catalogue](pages/README.md) with a manifest, timeline and WebP stills.
 
+## Finish a film with its own handbook
+
+Use the [handbook protocol](skills/article-to-film/references/protocols/10-shot-handbook.md) after final-cut review. Start with a question only this film can answer. Build the [local candidate and preview](pages/README.md#新片交付路线) outside Git. A staged case does not publish anything. With explicit authorization for the target, release the reviewed case and verify the live site and previous links.
+
 ## Give this to an agent
 
 ```text

@@ -70,6 +70,12 @@
 
 **第 23 镜为什么要从头重做？** 首次渲染的进度已到 276/336 帧，断线后本地能验收的却是零帧。[制作复盘](cases/first-nostalgia/guides/retrospective.md)把 7,968 帧的来源、设备耗时、重做和最后 12 处声音修订放回同一条时间线，附可复算数据和下一次的试验方法。
 
+## 每部电影自己的镜头手册
+
+定剪通过后，沿用已有工程，先选一个值得观众自己验证的问题。可以分步揭示一处剪辑线索，也可以做声画对照、同题对读或两个版本的时间尺。生成器负责按帧取图、核对时间与整理公开文件。专属设计、素材授权和成片判断仍由创作者与 Agent 核实。
+
+[随片交付协议](skills/article-to-film/references/protocols/10-shot-handbook.md) · [字段样例](skills/article-to-film/assets/handbook.example.json) · [本地预览与授权发布](pages/README.md#新片交付路线)
+
 ## 复制给你的 Agent
 
 ```text
