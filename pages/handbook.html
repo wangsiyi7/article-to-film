@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>$film · 镜头手册</title>
+<meta name="description" content="$intro">
+<meta property="og:title" content="$film · 镜头手册">
+<meta property="og:image" content="${site}cases/$slug/images/$cover.webp">
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="../../" aria-label="回到全部镜头手册">$logo 文章成片</a>
+  <span class="en">ARTICLE TO FILM</span>
+  <nav><a href="../../">全部手册</a>$compare$watch</nav>
+</div></header>
+<main id="top" class="wrap">
+  <div class="heading row">
+    <div><p class="small index">$label　 /　 镜头手册</p><h1>$film</h1></div>
+    <p class="meta">$stats</p>
+  </div>
+  <noscript>请启用 JavaScript 浏览逐镜笔记。也可以<a href="$repo/tree/main/cases/$slug">在 GitHub 阅读案例</a>。</noscript>
+  <section class="view" aria-label="镜头与导演笔记">
+    <figure>
+      <img id="still" src="images/$cover.webp" width="1056" height="480" alt="$film 选帧">
+      <figcaption class="row">
+        <button id="prev" aria-label="上一镜" title="上一镜（左方向键）">←</button>
+        <span id="clock"></span>
+        <button id="next" aria-label="下一镜" title="下一镜（右方向键）">→</button>
+        <span class="frame" id="frame"></span>
+      </figcaption>
+    </figure>
+    <div class="notes">
+      <div class="row"><p id="chapter" class="small"></p><button class="copy" id="share">复制链接</button><button class="copy" id="copy">复制镜头卡</button></div>
+      <h2 id="title" aria-live="polite" aria-atomic="true"></h2>
+      <dl>
+        <dt>画面</dt><dd id="visual"></dd>
+        <dt>声音</dt><dd id="sound"></dd>
+        <dt>切点</dt><dd id="cut"></dd>
+      </dl>
+      <button class="jump" id="pair"></button>
+    </div>
+  </section>
+  <p id="message" role="status"></p>
+  <div hidden id="fallback"><label for="card">请在这里选取并复制。</label><textarea id="card" readonly rows="6"></textarea></div>
+  <section class="rail" aria-label="按章节和镜号选择">
+    <div id="parts" role="group" aria-label="章节"></div>
+    <div id="strip" role="group" aria-label="代表帧"></div>
+    <div class="row hint"><span id="position"></span><span>每镜一帧　·　左右键换镜</span></div>
+  </section>
+  <details open>
+    <summary>原文依据与旁白时间</summary>
+    <div class="context">
+      <div><h3>意义单元</h3><ul id="origin"></ul></div>
+      <div><h3>本镜内可听到的独白</h3><ul id="cues"></ul></div>
+    </div>
+  </details>
+  <section id="compare" hidden>
+    <p id="compare-tag" class="small index"></p>
+    <h2 id="compare-title"></h2>
+    <p id="compare-note" class="explain"></p>
+    <figure class="plot">
+      <div id="graphs"></div>
+      <input type="range" min="0" id="sample" aria-label="选择测量窗口">
+      <div class="row hint"><span>0 s</span><output id="readout" for="sample"></output><span id="limit"></span></div>
+    </figure>
+    <div class="row foot"><button id="beat">定位差异窗口</button><p id="delta"></p></div>
+  </section>
+</main>
+<footer class="wrap"><span>选帧与导演笔记供制作研究。时码以制作版为准。</span><a href="$repo/tree/main/cases/$slug">案例与复盘 ↗</a><a href="#top">回到镜头 ↑</a></footer>
+<script type="application/json" id="study">$study</script>
+<script src="../../viewer.js"></script>
+</body>
+</html>
