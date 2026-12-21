@@ -61,13 +61,18 @@ def compare(spec, sound, shots, fps):
     env = sound["envelope"]
     step, at, width = map(number, (env["step"], spec["at"], spec["window"]))
     expect(step > 0 and at >= 0 and width > 0, "Comparison timing")
+    span = number(spec["duration"]) if "duration" in spec else None
     series = []
     for key in (first, second):
         s = shots[key]
         bins = [number(v) for v in env[key]]
         expect(1 <= len(bins) <= 4096 and all(-200 <= v <= 12 for v in bins),
                f"Invalid RMS bins: {key}")
-        expect(math.isclose(len(bins)*step*fps, s["end_frame"]-s["start_frame"]),
+        # Default to full shots. A declared window compares equal-length
+        # prefixes only and must fit inside both cuts.
+        length = (s["end_frame"]-s["start_frame"]) / fps
+        expected = length if span is None else span
+        expect(0 < expected <= length + 1e-8 and math.isclose(len(bins)*step, expected),
                f"Envelope duration: {key}")
         series.append(bins)
     n = len(series[0])
@@ -141,7 +146,11 @@ def collect(folder, cfg):
                 a, b = number(c["start"]), number(c["end"])
                 expect(0 <= a < b <= frames/fps, f"Invalid cue {i}")
                 cues.append(dict(id=i, start=a, end=b, role=text(c["role"])))
-    study = dict(title=text(tl["title"]), fps=fps, frames=frames,
+    strip = cfg.get("strip_columns")
+    if strip is not None:
+        expect(1 <= integer(strip) <= 64, "Invalid contact sheet width")
+        frame_image(folder, "strip")
+    study = dict(strip_columns=strip, title=text(tl["title"]), fps=fps, frames=frames,
                  chapters=[dict(id=k, name=v) for k, v in chapters.items()],
                  units=units, shots=list(shots.values()), cover=cover, cues=cues,
                  pairs=pairs, comparison=compare(spec, sound, shots, fps) if spec else None)
@@ -218,7 +227,7 @@ def build(cases, output):
         shutil.copyfile(src, output/name)
     links = ""
     if len(films) > 1:
-        items = "".join(f'<a href="#{f["slug"]}">{esc(f["study"]["title"])}</a>' for f in films)
+        items = "".join(f'<a href="#{f["slug"]}"><span>{esc(f["label"])}</span>{esc(f["study"]["title"])}</a>' for f in films)
         links = f'<nav class="catalog" aria-label="跳至影片">{items}</nav>'
     common = dict(repo=REPO, site=SITE, logo=source(HERE/"mark.svg").read_text(encoding="utf-8"))
     home = render("library.html", **common, count=f"{len(films):02d}",
@@ -231,6 +240,8 @@ def build(cases, output):
         for row in data["shots"]:
             src = frame_image(cases/slug, row["id"])
             shutil.copyfile(src, dest/"images"/src.name)
+        if data["strip_columns"]:
+            shutil.copyfile(frame_image(cases/slug, "strip"), dest/"images"/"strip.webp")
         snapshot = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
         page = render("handbook.html", **common, slug=slug, film=esc(data["title"]),
                       label=esc(film["label"]), intro=esc(film["intro"]), watch=watch(film),

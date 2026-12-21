@@ -22,12 +22,23 @@
 <main id="top" class="wrap">
   <div class="heading row">
     <div><p class="small index">$label　 /　 镜头手册</p><h1>$film</h1></div>
-    <p class="meta">$stats</p>
+    <div class="locator"><p class="meta">$stats</p>
+      <div class="jump-controls">
+        <select id="chapters" aria-label="按章节跳转"></select>
+        <div class="find">
+          <input type="search" id="query" placeholder="镜号、时间或关键词" aria-label="查找镜头，可输入镜号、分秒或关键词" autocomplete="off" aria-controls="matches">
+          <button id="go" aria-label="查找或跳到下一处匹配">查找</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="matches" id="matches" hidden>
+    <span id="results" role="status"></span><button id="last-hit">上一个</button><button id="next-hit">下一个</button><button id="clear">清除</button>
   </div>
   <noscript>请启用 JavaScript 浏览逐镜笔记。也可以<a href="$repo/tree/main/cases/$slug">在 GitHub 阅读案例</a>。</noscript>
   <section class="view" aria-label="镜头与导演笔记">
     <figure>
-      <img id="still" src="images/$cover.webp" width="1056" height="480" alt="$film 选帧">
+      <button id="enlarge" aria-label="放大当前选帧" aria-haspopup="dialog"><img id="still" src="images/$cover.webp" width="1056" height="480" alt="$film 选帧"></button>
       <figcaption class="row">
         <button id="prev" aria-label="上一镜" title="上一镜（左方向键）">←</button>
         <span id="clock"></span>
@@ -54,10 +65,10 @@
     <div class="row hint"><span id="position"></span><span>每镜一帧　·　左右键换镜</span></div>
   </section>
   <details open>
-    <summary>原文依据与旁白时间</summary>
+    <summary>原文依据与人声时间</summary>
     <div class="context">
       <div><h3>意义单元</h3><ul id="origin"></ul></div>
-      <div><h3>本镜内可听到的独白</h3><ul id="cues"></ul></div>
+      <div><h3>本镜内可听到的人声</h3><ul id="cues"></ul></div>
     </div>
   </details>
   <section id="compare" hidden>
@@ -72,6 +83,12 @@
     <div class="row foot"><button id="beat">定位差异窗口</button><p id="delta"></p></div>
   </section>
 </main>
+<dialog id="lightbox" aria-label="放大选帧">
+  <img id="large" alt="">
+  <div class="row"><button id="earlier" aria-label="放大模式上一镜">←</button>
+  <span id="caption" aria-live="polite"></span>
+  <button id="later" aria-label="放大模式下一镜">→</button><button id="dismiss">关闭</button></div>
+</dialog>
 <footer class="wrap"><span>选帧与导演笔记供制作研究。时码以制作版为准。</span><a href="$repo/tree/main/cases/$slug">案例与复盘 ↗</a><a href="#top">回到镜头 ↑</a></footer>
 <script type="application/json" id="study">$study</script>
 <script src="../../viewer.js"></script>

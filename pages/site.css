@@ -218,3 +218,69 @@ footer.wrap a{margin-left:0}
  .entry b{font-size:16px}.library .wrap{width:92%}
 }
 @media(forced-colors:active){.primary{border:1px solid ButtonText}}
+
+/* Film switcher and long-timeline navigation. */
+.library .catalog{border-block:1px solid var(--edge);gap:0 26px;margin:0 0 26px}
+.library .catalog a{color:var(--ink);border:0;padding:13px 0;font-size:15px}
+.library .catalog a:hover{color:var(--hot)}
+.catalog a span{font:13px var(--mono);color:var(--hot);margin-right:12px}
+.catalog a+a{position:relative}
+.library .edition{scroll-margin-top:12px}
+.locator{max-width:100%;min-width:0}
+.locator .meta{text-align:right;margin-bottom:9px}
+.jump-controls,.find,.matches:not([hidden]){display:flex;align-items:center;gap:10px}
+.jump-controls select,.find{height:42px;border:1px solid var(--edge);border-radius:5px;color:var(--ink);background:var(--paper);font-size:14px}
+.jump-controls select{width:174px;max-width:100%;padding:0 8px;font-family:inherit}
+.find{padding:0 2px 0 10px;gap:2px;width:224px}
+.find input{width:100%;border:0;min-width:0;font:inherit;background:transparent;color:var(--ink);height:34px;padding:0}
+.find button,.matches button{font-size:14px;white-space:nowrap;color:var(--hot);padding-inline:9px}
+.find:focus-within{outline:2px solid var(--hot);outline-offset:1px}
+.find input:focus-visible{outline:0}
+.matches{justify-content:flex-end;margin:-16px 0 14px;flex-wrap:wrap}
+#results{font-size:14px;font-variant-numeric:tabular-nums}
+#enlarge{display:block;width:100%;cursor:zoom-in}
+#enlarge:focus-visible{outline-offset:-5px}
+#lightbox{background:#0e1819;border:none;border-radius:5px;color:#f6efdf;
+ max-width:96vw;max-height:96vh;overflow:auto;padding:0}
+#lightbox::backdrop{background:#000c}
+#lightbox img{display:block;object-fit:contain;width:min(95vw,1600px);max-height:calc(92svh - 68px)}
+#lightbox button{min-width:46px;color:#ffcf9d}
+#lightbox .row{padding:6px 14px;gap:8px;justify-content:center}
+#caption{font-size:16px;text-align:center}
+#dismiss{margin-left:auto}#earlier{margin-left:auto}
+#strip canvas{display:block;width:100%;height:auto;aspect-ratio:2.2;object-fit:cover;border-radius:3px;background:var(--edge)}
+#strip button[aria-current] canvas{outline:2px solid var(--hot);outline-offset:2px}
+#strip button{min-width:0}
+#parts{scrollbar-color:var(--edge) transparent}
+#clock{white-space:nowrap}
+@media(max-width:980px) {
+ .heading{align-items:flex-start;flex-direction:column;gap:14px}
+ .locator{width:100%}
+ .locator .meta{text-align:left}
+ .jump-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+ .jump-controls select,.find{width:100%;min-width:0}
+ .matches{justify-content:flex-start;margin:-8px 0 10px;gap:3px}
+}
+@media(max-width:640px) {
+ .library .catalog{display:grid;gap:0;margin-bottom:20px}
+ .library .catalog a{padding:10px 0;font-size:14px}
+ .library .catalog a+a{border-top:1px solid var(--edge)}
+ .catalog a span{margin-right:15px}
+ .find input{font-size:16px}.find input::placeholder{font-size:12px}
+ .jump-controls select{padding-left:5px;font-size:13px}
+ .jump-controls{grid-template-columns:minmax(0,1fr) minmax(172px,1.42fr);gap:6px}
+ .find{padding-left:6px}.find button{padding-inline:4px}
+ .heading h1{font-size:clamp(24px,7.5vw,36px)}
+ .heading{gap:8px}.locator .meta{margin-bottom:10px}
+ #caption{font-size:14px}
+ .track{grid-template-columns:68px 1fr}
+ .track button span{font-size:11px}
+ #sample{margin-left:69px;width:calc(100% - 65px)}
+}
+@media(max-width:365px){
+ figcaption.row{gap:3px}
+ #clock{font-size:12px}
+ .matches button{padding-inline:4px}
+ .jump-controls{grid-template-columns:minmax(0,1fr) 158px}
+ .find input::placeholder{font-size:11px}
+}
