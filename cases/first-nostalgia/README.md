@@ -1,5 +1,9 @@
 # 那天我第一次怀旧
 
+[![在线打开镜头手册，无需下载](../../docs/open-handbook.svg)](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/)
+
+[全部手册](https://wangsiyi7.github.io/article-to-film/) · [爷爷让位](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S08) · [第二遍燕子](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S26) · [两次声音对照](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare)
+
 **字帧 02**　·　05:32　·　38 镜　·　24 fps　·　2112 × 960
 
 [看完整影片 ↗](https://www.bilibili.com/video/BV1vfm9zEECz/)　 /　 [直接读复盘](guides/retrospective.md)　 /　 [38 镜选帧](shots.md)　 /　 [复制给 Agent](guides/agent.md)　 /　 [English](#english)
@@ -33,7 +37,11 @@
 | [![S26，和 S09 同一帧的燕子](images/S26.webp)](shots.md#e) | [![S36，斑马线上交错的伞影](images/S36.webp)](shots.md#f) |
 | 把 B 段还给观众，只换掉耳朵等着的那一声。 | 这次轮到少年让位。视线穿过窗户，一直走到雨后的街口。 |
 
-## 在本机翻阅镜头
+## 在线翻阅镜头
+
+[立即打开手册](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/)，在手机或电脑上点选镜头。点“复制链接”能直接分享当前镜号，比如 [S32 少年让开](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S32)。[新电影如何加入目录](../../pages/README.md)
+
+### 离线使用
 
 [下载仓库 ZIP](https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip)，解压后双击 `cases/first-nostalgia/index.html`。保留整个案例目录即可离线查阅，无需运行服务器。GitHub 文件页只显示源码。
 
@@ -69,6 +77,6 @@ python -B cases/first-nostalgia/case.py export ../nostalgia-study
 
 ## English
 
-**The Day I First Felt Nostalgic** is a 332-second film study. Compare 00:54 and 03:29 in the [film](https://www.bilibili.com/video/BV1vfm9zEECz/). The same 192 frames appear twice. The third musical note gives way to a hospital drip. You can inspect the [frames](shots.md), run the three offline commands above, or open `index.html` after downloading the folder. The [agent guide](guides/agent.md) explains shot IDs and timing. Notes are in Chinese. Only use the included stills for authorized purposes.
+**The Day I First Felt Nostalgic** is a 332-second film study. Compare 00:54 and 03:29 in the [film](https://www.bilibili.com/video/BV1vfm9zEECz/). The same 192 frames appear twice. The third musical note gives way to a hospital drip. You can inspect the [frames](shots.md), run the three offline commands above, use the [online viewer](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/), or open `index.html` after downloading the folder. The [agent guide](guides/agent.md) explains shot IDs and timing. Notes are in Chinese. Only use the included stills for authorized purposes.
 
 [返回文章成片](../../README.md) · [English quick start](../../README.en.md)

@@ -96,6 +96,37 @@ class Handbooks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing"):
             discover(self.cases)
 
+    def test_release_rejects_removal(self):
+        import publish
+        from unittest.mock import patch
+        self.add()
+        build(self.cases, self.dest)
+        (self.dest/".nojekyll").touch()
+        paths = [p.relative_to(self.dest).as_posix() for p in self.dest.rglob("*") if p.is_file()]
+        with patch.object(publish, "git", return_value="\n".join(paths+["cases/old/index.html"])) as cmd:
+            with self.assertRaisesRegex(ValueError, "missing published paths"):
+                publish.publish(self.dest, "main-version", "published-version")
+            self.assertEqual(cmd.call_count, 1)
+
+    def test_push_is_additive(self):
+        import publish
+        from unittest.mock import patch
+        self.add()
+        build(self.cases, self.dest)
+        (self.dest/".nojekyll").touch()
+        history = []
+        def fake_git(*args, data=None):
+            history.append(args)
+            return {"ls-tree": ".nojekyll\nindex.html\nviewer.js\nsite.css",
+                    "rev-parse": "old-tree" if args[-1].endswith("^{tree}") else "source",
+                    "mktree": "new-tree", "hash-object": "image",
+                    "commit-tree":"published", "push": "", "ls-remote":"published\trefs/heads/gh-pages"}[args[0]]
+        with patch.object(publish, "git", side_effect=fake_git):
+            publish.publish(self.dest, "source", "parent")
+        self.assertIn(("push", "origin", "published:refs/heads/gh-pages"), history)
+        self.assertIn(("commit-tree","new-tree","-p","parent","-m","Build shot handbooks from source"),
+                      history)
+
     def test_public_links(self):
         films = build(ROOT/"cases", self.dest)
         first = next(f for f in films if f["slug"] == "first-nostalgia")

@@ -1,7 +1,11 @@
-[![文章成片 · Article to Film — 给作者与 AI Agent 的电影制作手册，封面取自字帧 02《那天我第一次怀旧》](cases/first-nostalgia/images/cover.jpg)](cases/first-nostalgia/README.md)
+[![文章成片 · Article to Film — 给作者与 AI Agent 的电影制作手册，封面取自字帧 02《那天我第一次怀旧》](cases/first-nostalgia/images/cover.jpg)](https://wangsiyi7.github.io/article-to-film/)
 
 <p align="center">
-  <a href="cases/first-nostalgia/README.md"><strong>片例</strong></a> ·
+  <a href="https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/"><img src="docs/open-handbook.svg" alt="在线打开《那天我第一次怀旧》镜头手册，无需下载" width="364"></a>
+</p>
+
+<p align="center">
+  <a href="https://wangsiyi7.github.io/article-to-film/"><strong>全部手册</strong></a> ·
   <a href="cases/first-nostalgia/guides/retrospective.md"><strong>复盘</strong></a> ·
   <a href="AGENTS.md">Agent 入口</a> ·
   <a href="https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip">下载</a> ·
@@ -18,24 +22,26 @@
 
 ## 字帧 02　那天我第一次怀旧
 
-**05:32　 /　 38 镜　 /　 24 fps　 /　 3D 动画**
+**[在线翻阅 38 镜 ↗](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/)** · [完整案例](cases/first-nostalgia/README.md) · [声音对照](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare)
+
+05:32　 /　 38 镜　 /　 24 fps　 /　 3D 动画
 
 <p align="center">
-  <a href="cases/first-nostalgia/guides/process.md"><img width="32%" src="cases/first-nostalgia/images/S02.webp" alt="00:07 · 玻璃滴管里，两秒落下一滴水"></a>
-  <a href="cases/first-nostalgia/guides/style.md"><img width="32%" src="cases/first-nostalgia/images/S08.webp" alt="00:51 · 爷爷挪开一点，孩子重新看清电视"></a>
-  <a href="cases/first-nostalgia/guides/style.md#让路口多空两秒"><img width="32%" src="cases/first-nostalgia/images/S36.webp" alt="04:54 · 两道伞影交错，路面再空两秒"></a>
+  <a href="https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S02"><img width="32%" src="cases/first-nostalgia/images/S02.webp" alt="00:07 · 玻璃滴管里，两秒落下一滴水"></a>
+  <a href="https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S08"><img width="32%" src="cases/first-nostalgia/images/S08.webp" alt="00:51 · 爷爷挪开一点，孩子重新看清电视"></a>
+  <a href="https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S36"><img width="32%" src="cases/first-nostalgia/images/S36.webp" alt="04:54 · 两道伞影交错，路面再空两秒"></a>
 </p>
 
-旧电视里的燕子飞过两次。**第一次在 00:54，第二次在 03:29。** 两次八秒的画面逐帧相同。等到第三个音，耳朵却先回到了病房。
+旧电视里的燕子飞过两次。**[第一次在 00:54](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S09)，[第二次在 03:29](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#S26)。** 两次八秒的画面逐帧相同。等到第三个音，耳朵却先回到了病房。
 
 [制作流程](cases/first-nostalgia/guides/process.md) · [摄影与表演](cases/first-nostalgia/guides/style.md) · [声音对照](cases/first-nostalgia/guides/sound.md) · [逐镜数据](cases/first-nostalgia/data/timeline.json)
 
 <details>
-<summary><strong>打开镜头手册预览，看看如何把一镜交给 Agent</strong></summary>
+<summary><strong>查看界面、分享镜头和离线使用方法</strong></summary>
 
 ![离线镜头手册，按章节翻阅原文依据、画面、声音与切点](cases/first-nostalgia/images/desk.jpg)
 
-下载并解压仓库，双击 <code>cases/first-nostalgia/index.html</code>。用左右键换镜，点击“对照”查看前后呼应，拖动标尺比较声音，或复制当前镜头的 JSON。无需本地服务器、账户或媒体文件。GitHub 上可直接看<a href="cases/first-nostalgia/shots.md">选帧目录</a>。
+<a href="https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/">在线手册</a>支持左右键换镜、前后对照、声音标尺和复制 JSON。点击“复制链接”可把选中的镜头发给合作者。也可以下载并解压仓库，双击 <code>cases/first-nostalgia/index.html</code> 使用离线版。<a href="pages/README.md">为另一部电影新增手册 →</a>
 </details>
 
 **第 23 镜为什么要从头重做？** 首次渲染的进度已到 276/336 帧，断线后本地能验收的却是零帧。[制作复盘](cases/first-nostalgia/guides/retrospective.md)把 7,968 帧的来源、设备耗时、重做和最后 12 处声音修订放回同一条时间线，附可复算数据和下一次的试验方法。
@@ -99,7 +105,7 @@ python -B studio/studio.py "/path/to/film.studio.json"
 | --- | --- | ---: | --- |
 | 字帧 00 | [陈情：我的世界观](https://www.bilibili.com/video/BV1KnUMzrEDv/) | 17:30 | 长篇叙述怎样分段，前后情绪才接得上？ |
 | 字帧 01 | [曌·慧](https://www.bilibili.com/video/BV1R1UMzWE7p/) | 07:29 | 哪些原句可以交给停顿？[复盘](https://github.com/wangsiyi7/article-to-film-review) · [下载 MP4](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) |
-| 字帧 02 | [那天我第一次怀旧](https://www.bilibili.com/video/BV1vfm9zEECz/) | 05:32 | 如何让观众也拥有一段记忆？[完整案例](cases/first-nostalgia/README.md) |
+| 字帧 02 | [那天我第一次怀旧](https://www.bilibili.com/video/BV1vfm9zEECz/) | 05:32 | 如何让观众也拥有一段记忆？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [复盘](cases/first-nostalgia/guides/retrospective.md) |
 | 如果把结果拿走 | [回问](https://www.bilibili.com/video/BV1dLm9zmEzT/) | 13:07 | 同一个问题如何通过两段独立对话展开？ |
 
 时长沿用作者作品列表，平台显示可能相差一秒。仓库用于学习制作方法，影片、原文与声音的其他用途请另行确认授权。私稿、凭据、声纹和未获许可的素材留在受控工作目录。

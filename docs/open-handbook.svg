@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="364" height="56" viewBox="0 0 364 56" role="img" aria-labelledby="label">
+<title id="label">在线打开镜头手册，无需下载</title>
+<rect x=".5" y=".5" width="363" height="55" rx="9" fill="#f4cf95" stroke="#d2a66b"/>
+<g fill="none" stroke="#142b2e" stroke-width="1.8" stroke-linejoin="round">
+<rect x="20" y="18" width="28" height="20" rx="2"/>
+<path d="M25 18v20m18-20v20m-23-14h5m-5 8h5m18-8h5m-5 8h5M322 28h19m-7-7 7 7-7 7"/>
+</g>
+<path d="M31 23l8 5-8 5z" fill="#142b2e"/>
+<g fill="#142b2e" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif">
+<text x="62" y="35" font-size="19" font-weight="700">在线打开镜头手册</text>
+<path d="M232 17v22" stroke="#b48c56"/>
+<text x="247" y="34" font-size="15">无需下载</text>
+</g>
+</svg>

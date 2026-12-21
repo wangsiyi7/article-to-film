@@ -1,8 +1,8 @@
 # 在线镜头手册维护指南
 
-[全部手册](https://wangsiyi7.github.io/article-to-film/) · [字帧 02](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [查看部署记录](https://github.com/wangsiyi7/article-to-film/actions/workflows/handbooks.yml) · [回到仓库](../README.md)
+[全部手册](https://wangsiyi7.github.io/article-to-film/) · [字帧 02](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [查看部署记录](https://github.com/wangsiyi7/article-to-film/deployments/github-pages) · [回到仓库](../README.md)
 
-给每部电影一个固定目录。主分支合入新的公开案例后，站点自动更新目录、封面、章节与镜头页，无需修改首页、旧片或部署脚本。网页托管的是逐镜图文与可选电平数据。看正片的链接指向作者选择的放映平台。
+给每部电影一个固定目录。主分支合入新的公开案例后，运行一次发布命令，目录、封面、章节与镜头页一起更新。无需修改首页、旧片或部署脚本。网页托管的是逐镜图文与可选电平数据。看正片的链接指向作者选择的放映平台。
 
 ## 新片最少需要三个文件
 
@@ -61,7 +61,7 @@ cases/
 - `start_frame` 从 0 开始，`end_frame` 指下一镜第一帧，末镜的终点等于 frames。每个区间必须连续。可选的 still_frame 指选帧位置。
 - `chapters` 中的每章都要出现，按列出的顺序连续排列。各镜的 part 回指章号。没有段意资料时可省略 units。
 - 目录按 order 降序排列，同值时按目录名排序。新片有需要时再在根 README 上增加专题推荐。
-- 只有 `publish` 为布尔值 true 的目录才进入站点。移除该字段或设为 false 后，下一次发布会撤下这一部。**公开仓库本身始终可读**，这个设置不能保护隐私。未获许可的项目、独立人声、私稿、令牌、工作日志和试镜文件都放在仓库外。
+- 只有 `publish` 为布尔值 true 的目录才进入站点。未上线的新片可以先设为 false。正式上线后的下架需单独审核，增量脚本会拦截文件删除。**公开仓库本身始终可读**，这个设置不能保护隐私。未获许可的项目、独立人声、私稿、令牌、工作日志和试镜文件都放在仓库外。
 
 ## 可选功能
 
@@ -89,7 +89,19 @@ python -B -m http.server 8080 --bind 127.0.0.1 --directory ../film-pages-preview
 
 打开 [本机预览](http://127.0.0.1:8080/)，核对首尾镜、切点、手机排版、复制链接和音频读数，完成后在终端按 Ctrl+C 关闭。构建只选取公开数据中的指定字段与对应的镜号图片，不复制整套案例目录。原来的单片离线版仍可独立使用。
 
-在已有授权的前提下只提交该片的公开文件。合入 main 后，[Pages 工作流](../.github/workflows/handbooks.yml) 会在案例、站点代码或工作流文件变化时自动验证并部署整个静态目录。仅修改仓库根 README 时不会触发重新部署。失败时先看最早一项出错的目录、镜号与原因，修正数据再提交。也可在 Actions 手动选择 main 重新发布。
+### 发布一次增量
+
+确认可以公开后，只提交审过的新增目录，合入并推送到 `main`。在已同步的主仓库根目录运行下列命令。Windows 用户先把 TEMP、TMP 和 TMPDIR 设为现有的 D 盘工作临时目录。
+
+```sh
+python -B pages/publish.py --publish
+```
+
+不带 `--publish` 时只在临时目录验证构建，无需 GitHub 登录。带参数时使用已有 Git 推送权限，不需要把令牌写进脚本。脚本检查远端、主分支版本及案例目录，重新生成静态文件。它只向 `gh-pages` 分支追加变更，不切换当前分支，不改暂存区，不强推，不自动删除旧片。若有未提交文件、旧网址将消失或远端已更新，先解决问题再执行。发布目录未变则不会制造空提交。
+
+本站使用 GitHub Pages 的 **Deploy from a branch** 模式，来源为 `gh-pages` 根目录，含 `.nojekyll`。GitHub 收到新提交后会发布静态文件。单独推送 `main` 只更新源码。维护者须在[部署记录](https://github.com/wangsiyi7/article-to-film/deployments/github-pages)中确认成功，再实际打开新增页和之前的镜头链接。不要把推送成功当成网页已经更新。
+
+此脚本只允许向本仓库的 HTTPS origin 发布。Fork 可以用 `build.py` 在自己的目录生成站点，重新配置目标与页面中的仓库链接。
 
 - 总入口固定为 `https://wangsiyi7.github.io/article-to-film/`。
 - 新片入口为 `https://wangsiyi7.github.io/article-to-film/cases/<目录名>/`。

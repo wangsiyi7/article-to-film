@@ -1,6 +1,8 @@
-[![Article to Film · The Day I First Felt Nostalgic](cases/first-nostalgia/images/cover.jpg)](cases/first-nostalgia/README.md)
+[![Article to Film · The Day I First Felt Nostalgic](cases/first-nostalgia/images/cover.jpg)](https://wangsiyi7.github.io/article-to-film/)
 
 # Article to Film
+
+**[Open the interactive shot handbook →](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/)** · [All handbooks](https://wangsiyi7.github.io/article-to-film/) · [Compare sound levels](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare)
 
 [中文首页](README.md)　·　[Agent instructions](AGENTS.md)　·　[Film catalogue](README.md#公开片例)　·　[Download ZIP](https://github.com/wangsiyi7/article-to-film/archive/refs/heads/main.zip)
 
@@ -14,7 +16,7 @@ Watch [The Day I First Felt Nostalgic](https://www.bilibili.com/video/BV1vfm9zEE
 | --- | --- | --- |
 | ![A suspended drop](cases/first-nostalgia/images/S02.webp) | ![A child and grandfather watching TV](cases/first-nostalgia/images/S08.webp) | ![The teenager moves aside](cases/first-nostalgia/images/S32.webp) |
 
-Download the repository and open `cases/first-nostalgia/index.html` locally. Use the arrow keys to step through shots. The final chart compares 50 ms RMS levels, without shipping recordings. [Story decisions](cases/first-nostalgia/guides/process.md) · [Camera and acting](cases/first-nostalgia/guides/style.md) · [Sound](cases/first-nostalgia/guides/sound.md) · [Production retrospective](cases/first-nostalgia/guides/retrospective.md)
+Use the [live viewer](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) to share a link to any shot. For offline viewing, download the repository and open `cases/first-nostalgia/index.html` locally. Use the arrow keys to step through shots. The final chart compares 50 ms RMS levels, without shipping recordings. [Story decisions](cases/first-nostalgia/guides/process.md) · [Camera and acting](cases/first-nostalgia/guides/style.md) · [Sound](cases/first-nostalgia/guides/sound.md) · [Production retrospective](cases/first-nostalgia/guides/retrospective.md)
 
 ## Try it locally
 
@@ -34,6 +36,8 @@ The check validates the public study data. It does not certify a film. The expor
 - [Timeline](cases/first-nostalgia/data/timeline.json) uses zero-based frame ranges with an exclusive end. The study export maps S08 to S008 for the CLI.
 - [Sound](cases/first-nostalgia/data/sound.json) uses seconds. A cue can cross a cut.
 - [Production metrics](cases/first-nostalgia/data/metrics.json) use relative milliseconds for the render history. The 7,104 logged frames plus 864 other frames account for the full 7,968-frame edit.
+
+[Add a film to the published catalogue](pages/README.md) with a manifest, timeline and WebP stills.
 
 ## Give this to an agent
 
