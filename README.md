@@ -20,7 +20,21 @@
 - **做改编**　[任务](#复制给你的-agent) → [映射卡](skills/article-to-film/assets/literary-map.md) → [镜头卡](skills/article-to-film/assets/shot-card.md)
 - **用工具**　[本地入门](#先跑通一个小项目) → [素材与剪辑](docs/workflow.md) → [见意审片](studio/README.md)
 
-## 三部电影，三种重看方式
+## 四部电影，四种重看方式
+
+**[对话电影 · 回问　/　如果把结果拿走 ↗](https://wangsiyi7.github.io/article-to-film/cases/huiwen/)**　 13:07　·　7 章　·　104 个研读位置
+
+<p align="center">
+  <a href="https://wangsiyi7.github.io/article-to-film/cases/huiwen/#recut"><img width="32%" src="cases/huiwen/images/S008.webp" alt="桌边的观看者，比较改剪前后"></a>
+  <a href="https://wangsiyi7.github.io/article-to-film/cases/huiwen/#Q4"><img width="32%" src="cases/huiwen/images/S055.webp" alt="两边的清单，独立对读"></a>
+  <a href="https://wangsiyi7.github.io/article-to-film/cases/huiwen/#your-turn"><img width="32%" src="cases/huiwen/images/S065.webp" alt="一个没画完的圈，写下自己的三问"></a>
+</p>
+
+一次暂停、两份独立对话、十五次发问。把它们按主题并排读，检查一条反馈如何改变电影的开头。
+
+[九组对读](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#Q1) · [两秒试听](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#lab) · [开场改剪](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#recut) · [我的回问](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#your-turn) · [制作复盘](cases/huiwen/guides/retrospective.md)
+
+### 字帧系列
 
 | [字帧 00 · 陈情](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) | [字帧 01 · 曌·慧](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) | [字帧 02 · 第一次怀旧](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) |
 | --- | --- | --- |
@@ -116,6 +130,6 @@ python -B studio/studio.py "/path/to/film.studio.json"
 | 字帧 00 | [陈情：我的世界观](https://www.bilibili.com/video/BV1KnUMzrEDv/) | 17:30 | 谁让少年坐在这里？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) · [复盘](cases/chenqing/guides/retrospective.md) |
 | 字帧 01 | [曌·慧](https://www.bilibili.com/video/BV1R1UMzWE7p/) | 07:29 | 怎样拍一场共舞？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) · [复盘](https://github.com/wangsiyi7/article-to-film-review) · [下载 MP4](https://github.com/wangsiyi7/article-to-film-review/releases/download/film-v1/film-lite.mp4) |
 | 字帧 02 | [那天我第一次怀旧](https://www.bilibili.com/video/BV1vfm9zEECz/) | 05:32 | 如何让观众也拥有一段记忆？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [复盘](cases/first-nostalgia/guides/retrospective.md) |
-| 如果把结果拿走 | [回问](https://www.bilibili.com/video/BV1dLm9zmEzT/) | 13:07 | 同一个问题如何通过两段独立对话展开？ |
+| 如果把结果拿走 | [回问](https://www.bilibili.com/video/BV1dLm9zmEzT/) | 13:07 | 同一个问题如何通过两段独立对话展开？[在线手册](https://wangsiyi7.github.io/article-to-film/cases/huiwen/) · [复盘](cases/huiwen/guides/retrospective.md) |
 
 时长沿用作者作品列表，平台显示可能相差一秒。仓库用于学习制作方法，影片、原文与声音的其他用途请另行确认授权。私稿、凭据、声纹和未获许可的素材留在受控工作目录。

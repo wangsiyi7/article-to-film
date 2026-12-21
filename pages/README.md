@@ -1,12 +1,12 @@
 # 在线镜头手册维护指南
 
-[全部手册](https://wangsiyi7.github.io/article-to-film/) · [字帧 00](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) · [字帧 01](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) · [字帧 02](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [查看部署记录](https://github.com/wangsiyi7/article-to-film/deployments/github-pages) · [回到仓库](../README.md)
+[全部手册](https://wangsiyi7.github.io/article-to-film/) · [回问](https://wangsiyi7.github.io/article-to-film/cases/huiwen/) · [字帧 00](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) · [字帧 01](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) · [字帧 02](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) · [查看部署记录](https://github.com/wangsiyi7/article-to-film/deployments/github-pages) · [回到仓库](../README.md)
 
 给每部电影一个固定目录。主分支合入新的公开案例后，运行一次发布命令，目录、封面、章节与镜头页一起更新。无需修改首页、旧片或部署脚本。网页托管的是逐镜图文与可选电平数据。看正片的链接指向作者选择的放映平台。
 
 ## 在线阅片
 
-在[三片索引](../cases/README.md)选择作品。搜索支持镜号、分秒或关键词。例如在《陈情》中输入 S050、50 或 02:20.250 可到同一镜。用回车或匹配按钮切换关键词结果。点击主图放大，左右方向键换镜，Esc 退出。缩略条一次载入小图集，单镜按需取大图。公开表的校验与导出见 [study.py](study.py)。
+在[四片索引](../cases/README.md)选择作品。搜索支持镜号、分秒或关键词。例如在《陈情》中输入 S050、50 或 02:20.250 可到同一镜。用回车或匹配按钮切换关键词结果。点击主图放大，左右方向键换镜，Esc 退出。缩略条一次载入小图集，单镜按需取大图。公开表的校验与导出见 [study.py](study.py)。
 
 ## 新片最少需要三个文件
 
@@ -89,6 +89,14 @@ cases/
 ```sh
 ffmpeg -n -start_number 1 -i "images/S%03d.webp" -vf "scale=216:108:flags=lanczos,tile=12x26:nb_frames=303" -frames:v 1 -vcodec libwebp -quality 74 ../strip-preview.webp
 ```
+
+## 双线对读与同镜双听点
+
+《回问》的 [handbook.json](../cases/huiwen/handbook.json) 显式选择 dialogues。只有该片会加载双线对读、浏览器合成演示、开场对照和本地回问卡。配置使用 [dialogues.json](../cases/huiwen/data/dialogues.json) 的九组摘要。没有对应方时保留 null。构建会核对 C/G 与 K/J 的归属、发声起点所在镜头、同一编号是否重复及未登记的输入。
+
+同一镜头中需要比较两个片段时，可在 comparison 中提供两个 takes，分别含 key（A 或 B）、at_sample 和 rate。两段均按绝对采样帧定位，duration 以秒计。对应 envelope 改用 A 与 B 为键。跨镜越界、起点重叠或电平长度不符都会中止构建。旧片仍按各自的镜号和镜头起点读取。
+
+网站不接收观众输入。试听只在用户主动点击后运行，回问卡在浏览器里生成，只有用户点复制时才尝试写剪贴板。切勿把私人原话、录音标识或原始对话链接放进公开 JSON。
 
 ## 预览和发布
 

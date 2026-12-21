@@ -8,15 +8,18 @@
 
 Find the sentence that changes how a reader understands a story. Decide when a viewer should make that discovery. This toolkit connects close reading, shot planning, production handoffs, a local rough cut and a review canvas. The editorial material is primarily in Chinese.
 
-## Three films, 417 shots
+## Four films, 521 study positions
 
 | Film | Timing | Study a decision |
 | --- | --- | --- |
+| [Huiwen · What if we set the result aside?](https://wangsiyi7.github.io/article-to-film/cases/huiwen/) | 104 positions / 13:07 | [Two independent conversations](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#Q1) · [Compare two edits](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#recut) |
 | [Chenqing · My Worldview](https://wangsiyi7.github.io/article-to-film/cases/chenqing/) | 303 shots / 17:30 | [One invitation, two contexts](https://wangsiyi7.github.io/article-to-film/cases/chenqing/#compare) |
 | [Zhao Hui](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/) | 76 shots / 07:29 | [A crane and a girl move together](https://wangsiyi7.github.io/article-to-film/cases/zhaohui/#S40) |
 | [The Day I First Felt Nostalgic](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/) | 38 shots / 05:32 | [When a note becomes a drip](https://wangsiyi7.github.io/article-to-film/cases/first-nostalgia/#compare) |
 
-Search by ID, time or Chinese keyword. Click a frame to enlarge it. Select **复制链接** for a deep link and **复制镜头卡** for JSON. From the repository root, run `python -B pages/study.py check` to verify the three studies. See [editorial comparisons and export commands](cases/README.md).
+Search by ID, time or Chinese keyword. Click a frame to enlarge it. Select **复制链接** for a deep link and **复制镜头卡** for JSON. From the repository root, run `python -B pages/study.py check` to verify all four studies. See [editorial comparisons and export commands](cases/README.md).
+
+[Huiwen](https://wangsiyi7.github.io/article-to-film/cases/huiwen/) follows fifteen inputs across two independent conversations. Explore nine paired or single-sided topics, try the [two-second listening exercise](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#lab) or write a private [reflection card](https://wangsiyi7.github.io/article-to-film/cases/huiwen/#your-turn). Its 104 study positions include 93 film stills and 11 diagrams. The audio demonstration is synthesized in the browser from the film’s original note sequence.
 
 ## A film in 38 shots
 
